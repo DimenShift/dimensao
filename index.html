@@ -50,9 +50,6 @@ label{display:block;font-size:13px;font-weight:700;opacity:.85;margin:14px 0 6px
  background:linear-gradient(90deg,#7c3aed,#ec4899);box-shadow:0 12px 30px #ec489955}
 .btn:disabled{opacity:.55}
 .btn.ghost{background:#ffffff1a;border:1px solid #ffffff33;box-shadow:none}
-.btn.google{background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:10px}
-.or{display:flex;align-items:center;gap:12px;margin:18px 0 2px;opacity:.7;font-size:13px}
-.or:before,.or:after{content:"";flex:1;height:1px;background:#ffffff33}
 .msg{margin-top:12px;font-size:14px;line-height:1.45;min-height:20px}
 .msg.err{color:#fda4af}.msg.ok{color:#6ee7b7}
 .switch{margin-top:14px;width:100%;text-align:center;opacity:.9;font-weight:700;padding:8px}
@@ -119,6 +116,49 @@ label{display:block;font-size:13px;font-weight:700;opacity:.85;margin:14px 0 6px
 .device div{flex:1;min-width:0;overflow-wrap:anywhere}
 .device small{display:block;opacity:.7}
 .device button{flex:none;font-weight:700;opacity:.85;padding:8px}
+
+/* festa completa */
+.party-hero{position:relative;overflow:hidden;margin-top:18px;padding:22px 18px;border-radius:28px;
+ background:linear-gradient(140deg,#7c3aed55,#ec489944 55%,#f59e0b33),#ffffff10;
+ border:1px solid #f0abfc55;box-shadow:0 18px 44px #00000055,inset 0 1px 0 #ffffff40}
+.party-hero .vinyl{position:absolute;right:-34px;top:-34px;width:132px;height:132px;border-radius:50%;
+ background:repeating-radial-gradient(circle,#17102b 0 5px,#241547 5px 7px);
+ border:3px solid #ffffff2b;animation:spin 9s linear infinite;pointer-events:none}
+.party-hero .vinyl:after{content:"";position:absolute;inset:38px;border-radius:50%;
+ background:linear-gradient(135deg,#f59e0b,#ec4899)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.party-hero h2{position:relative;font-size:25px;line-height:1.15;max-width:75%}
+.party-hero p{position:relative;margin-top:7px;opacity:.88;line-height:1.45;max-width:82%}
+.live{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 12px;border-radius:999px;
+ background:#052e22cc;border:1px solid #34d39977;font-size:12px;font-weight:800;color:#6ee7b7}
+.live i{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.roomrow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.copybtn{padding:9px 14px;border-radius:999px;background:#ffffff1c;border:1px solid #ffffff38;font-weight:800;font-size:13px}
+.queue-item{display:flex;align-items:center;gap:12px;margin-top:10px;padding:11px;border-radius:18px;
+ background:#ffffff0d;border:1px solid #ffffff20;min-width:0;animation:pop .35s ease}
+.queue-item.mine{border-color:#34d39988;background:#34d39914}
+.queue-item img{width:48px;height:48px;flex:none;border-radius:12px;object-fit:cover;background:#0006}
+.queue-item .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+ font-weight:800;font-size:13px;background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.queue-item .info{flex:1;min-width:0}
+.queue-item .t{font-weight:700;overflow-wrap:anywhere}
+.queue-item .a{font-size:13px;opacity:.75;overflow-wrap:anywhere}
+.badge{flex:none;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#34d3992e;color:#6ee7b7}
+.badge.last{background:#f59e0b33;color:#fde68a}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.skel{height:74px;margin-top:12px;border-radius:18px;background:linear-gradient(100deg,#ffffff10 40%,#ffffff24 50%,#ffffff10 60%);
+ background-size:200% 100%;animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.dockwrap{text-align:center}
+.docklabels{display:flex;justify-content:center;gap:22px;margin-top:8px;font-size:12px;font-weight:700;opacity:.8}
+.docklabels span{width:64px}.docklabels span.main{width:82px}
+.hist-item{display:flex;align-items:center;gap:11px;margin-top:10px;padding:10px;border-radius:16px;
+ background:#ffffff0a;border:1px solid #ffffff1c;min-width:0}
+.hist-item img{width:42px;height:42px;flex:none;border-radius:10px;object-fit:cover;background:#0006}
+.hist-item .info{flex:1;min-width:0}.hist-item .t{font-weight:700;overflow-wrap:anywhere}
+.hist-item .a{font-size:12px;opacity:.72;overflow-wrap:anywhere}
+.linkbtn{width:100%;margin-top:12px;padding:10px;font-weight:800;opacity:.85}
 /* navegação */
 nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
  max-width:500px;margin:0 auto;display:flex;padding:8px;border-radius:24px;z-index:10;
@@ -181,11 +221,7 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
 
     <div class="card">
       <h2 id="gateTitle">Entrar na conta Dimension</h2>
-      <p class="sub">É a mesma conta dos apps na TV.</p>
-      <button class="btn google" id="btnGoogle" type="button">
-        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
-        Entrar com Google</button>
-      <div class="or">ou com e-mail</div>
+      <p class="sub">É a mesma conta dos apps na TV — e-mail e senha. O Google só entra dentro do Levyra, pra sincronizar teu YouTube.</p>
       <label for="email">E-mail</label>
       <input class="field" id="email" type="email" autocomplete="email" placeholder="tu@exemplo.com">
       <label for="password">Senha</label>
@@ -248,18 +284,24 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
     </div>
 
     <div class="page hidden" id="page-party">
-      <h1>Modo <span class="grad">festa</span></h1>
-      <p class="sub">Digita o código da sala que aparece na TV do Levyra.</p>
-      <div class="card">
+      <div class="party-hero"><div class="vinyl" aria-hidden="true"></div>
+        <h2>Modo festa 🎉</h2>
+        <p>Pede música pelo celular e ela entra na fila da TV. Controla tudo daqui, do sofá.</p>
+        <span class="live hidden" id="liveBadge"><i></i><span id="liveText">ao vivo</span></span>
+      </div>
+      <div class="card" id="roomCard">
+        <h2>Entrar na sala</h2>
+        <p class="sub">Digita o código de 6 letras que aparece na TV do Levyra.</p>
         <input class="code" id="roomCode" autocomplete="off" placeholder="ABC123"
-          maxlength="6" aria-label="Código da sala">
+          maxlength="6" aria-label="Código da sala" style="margin-top:14px">
         <button class="btn" id="btnRoom" type="button">Entrar na festa</button>
         <p class="msg" id="roomMsg"></p>
       </div>
       <div id="partyBox" class="hidden">
         <div class="card">
           <p class="sub" style="text-align:center">sua sala</p>
-          <div class="room" id="roomName">—</div>
+          <div class="roomrow"><div class="room" id="roomName">—</div>
+            <button class="copybtn" id="btnCopyRoom" type="button">Copiar código</button></div>
           <div class="searchrow">
             <input class="field" id="q" placeholder="Qual vai ser a próxima?">
             <button id="btnSearch" type="button">Buscar</button>
@@ -269,15 +311,28 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
             <button class="chip" data-q="sertanejo" type="button">sertanejo</button>
             <button class="chip" data-q="piseiro" type="button">piseiro</button>
             <button class="chip" data-q="pop" type="button">pop</button>
+            <button class="chip" data-q="mundo torajo" type="button">mundo torajo</button>
           </div>
           <div id="results"></div>
         </div>
-        <div class="card"><h2 style="text-align:center">Controle da TV</h2>
+        <div class="card"><h2>Fila da festa</h2>
+          <p class="sub" id="queueSub">O que já foi pedido, na ordem.</p>
+          <div id="queue"><p class="sub" style="margin-top:12px">Fila vazia — pede a primeira! 🎶</p></div>
+        </div>
+        <div class="card dockwrap"><h2>Controle da TV</h2>
           <div class="dock">
             <button id="cmdPrev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
             <button class="main" id="cmdToggle" type="button" aria-label="Pausar ou tocar"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
             <button id="cmdNext" type="button" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
-          </div></div>
+          </div>
+          <div class="docklabels"><span>Anterior</span><span class="main">Pausar / tocar</span><span>Próxima</span></div>
+        </div>
+        <button class="linkbtn" id="btnLeaveRoom" type="button">Sair desta sala</button>
+      </div>
+      <div class="card"><h2>Teus pedidos</h2>
+        <p class="sub">Histórico do que tu pediu nas festas, neste celular.</p>
+        <div id="history"></div>
+        <button class="linkbtn hidden" id="btnClearHistory" type="button">Limpar histórico</button>
       </div>
     </div>
 
@@ -369,22 +424,6 @@ async function refreshIfNeeded() {
   } catch (e) { saveSession(null); return false; }
 }
 
-/* volta do Google: tokens vêm no # da URL */
-(function catchOAuth() {
-  if (!location.hash || location.hash.indexOf("access_token=") < 0) return;
-  const h = new URLSearchParams(location.hash.slice(1));
-  history.replaceState(null, "", location.pathname + location.search);
-  if (!h.get("access_token")) return;
-  fetch(SUPABASE_URL + "/auth/v1/user", { headers: {
-      apikey: SUPABASE_KEY, Authorization: "Bearer " + h.get("access_token") } })
-    .then((r) => r.json()).then((user) => {
-      saveSession({ access_token: h.get("access_token"),
-        refresh_token: h.get("refresh_token"),
-        expires_in: +h.get("expires_in") || 3600, user });
-      toast("Entrou com Google 💚");
-    }).catch(() => toast("Não consegui confirmar o login do Google.", true));
-})();
-
 /* ---------- entrada ---------- */
 let authMode = "login";
 $("#btnToggle").addEventListener("click", () => {
@@ -418,28 +457,6 @@ $("#btnAuth").addEventListener("click", async () => {
     msg.className = "msg err"; msg.textContent = "Não deu: " + e.message;
   } finally { $("#btnAuth").disabled = false; }
 });
-$("#btnGoogle").addEventListener("click", async () => {
-  const msg = $("#gateMsg"); msg.className = "msg";
-  msg.textContent = "Abrindo o Google…";
-  const redirect = location.origin + location.pathname;
-  const url = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" +
-    encodeURIComponent(redirect);
-  try {
-    /* se o provedor não estiver ativado, o Supabase responde erro em JSON */
-    const r = await fetch(url, { redirect: "manual" });
-    if (r.type === "opaqueredirect" || (r.status >= 300 && r.status < 400)) {
-      location.href = url; return;
-    }
-    const d = await r.json().catch(() => null);
-    throw new Error((d && (d.msg || d.message || d.error_description)) ||
-      ("respondeu " + r.status));
-  } catch (e) {
-    msg.className = "msg err";
-    msg.textContent = "O login com Google ainda não foi ativado na conta Dimension " +
-      "(" + e.message + "). Entra com e-mail por enquanto — a ativação é rapidinha " +
-      "no painel, passo a passo no README do projeto.";
-  }
-});
 $("#btnLogout").addEventListener("click", () => saveSession(null));
 
 /* ---------- navegação ---------- */
@@ -451,6 +468,8 @@ function go(page) {
   window.scrollTo(0, 0);
   if (page === "profiles") loadProfiles();
   if (page === "tv") loadDevices();
+  if (page === "party") { renderHistory(); if (room && partyIn) startQueuePoll(); }
+  else stopQueuePoll();
 }
 document.querySelectorAll("#nav button").forEach((b) =>
   b.addEventListener("click", () => go(b.dataset.page)));
@@ -561,9 +580,111 @@ $("#btnSync").addEventListener("click", async () => {
 
 /* ---------- festa ---------- */
 let room = localStorage.getItem("dimensaoRoom") || "";
+let partyIn = false, queueTimer = null, queueSeq = 0, queueSongs = [];
 if (room) $("#roomCode").value = room;
 const OLDROOM = "Essa sala é antiga ou expirou. Abre o Modo festa de novo na TV e pega o código novo.";
 function roomErr(e) { return /sala nao encontrada|expirad/i.test(String(e || "")) ? OLDROOM : e; }
+function mySeqs() {
+  try { return JSON.parse(localStorage.getItem("dimensaoMySeqs:" + room)) || []; }
+  catch (e) { return []; }
+}
+function markMine(seq) {
+  if (!seq) return;
+  const a = mySeqs(); a.push(seq);
+  localStorage.setItem("dimensaoMySeqs:" + room, JSON.stringify(a.slice(-100)));
+}
+function historyList() {
+  try { return JSON.parse(localStorage.getItem("dimensaoPartyHistory")) || []; }
+  catch (e) { return []; }
+}
+function addHistory(sg) {
+  const h = historyList();
+  h.unshift({ title: sg.title, artist: sg.artist, thumb: sg.thumb,
+    room, at: Date.now() });
+  localStorage.setItem("dimensaoPartyHistory", JSON.stringify(h.slice(0, 30)));
+  renderHistory();
+}
+function renderHistory() {
+  const h = historyList(), box = $("#history");
+  $("#btnClearHistory").classList.toggle("hidden", !h.length);
+  box.innerHTML = h.length ? h.map((x) =>
+    `<div class="hist-item"><img src="${esc(x.thumb)}" alt="" loading="lazy"
+        onerror="this.style.visibility='hidden'">
+      <div class="info"><div class="t">${esc(x.title)}</div>
+      <div class="a">${esc(x.artist)} · sala ${esc(x.room)} ·
+        ${new Date(x.at).toLocaleString("pt-BR", { day:"2-digit", month:"2-digit",
+          hour:"2-digit", minute:"2-digit" })}</div></div></div>`).join("")
+    : '<p class="sub" style="margin-top:12px">Nada ainda. Entra numa sala e pede a primeira 🎶</p>';
+}
+$("#btnClearHistory").addEventListener("click", () => {
+  localStorage.removeItem("dimensaoPartyHistory"); renderHistory();
+  toast("Histórico limpo.");
+});
+function renderQueue() {
+  const box = $("#queue"), mine = mySeqs();
+  $("#queueSub").textContent = queueSongs.length
+    ? queueSongs.length + (queueSongs.length === 1 ? " música pedida" : " músicas pedidas") +
+      ", na ordem dos pedidos."
+    : "O que já foi pedido, na ordem.";
+  box.innerHTML = queueSongs.length ? queueSongs.map((it, i) => {
+    const sg = it.song || {};
+    const badges = (mine.includes(it.seq) ? '<span class="badge">tu pediu</span>' : "") +
+      (i === queueSongs.length - 1 ? '<span class="badge last">última</span>' : "");
+    return `<div class="queue-item ${mine.includes(it.seq) ? "mine" : ""}">
+      <span class="n">${i + 1}</span>
+      <img src="${esc(sg.thumb)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div class="info"><div class="t">${esc(sg.title)}</div>
+      <div class="a">${esc(sg.artist)}${sg.duration ? " · " + esc(sg.duration) : ""}</div></div>
+      ${badges}</div>`;
+  }).join("")
+    : '<p class="sub" style="margin-top:12px">Fila vazia — pede a primeira! 🎶</p>';
+}
+async function pullQueue() {
+  if (!room || !partyIn) return;
+  try {
+    const r = await fetch(BRIDGE + "/party/pull?code=" +
+      encodeURIComponent(room) + "&since=0&_=" + Date.now(), { cache: "no-store" });
+    if (r.status === 404) { leaveRoom(OLDROOM); return; }
+    if (!r.ok) throw new Error("ponte " + r.status);
+    const d = await r.json();
+    const items = (d.items || []).filter((it) => it.type === "song" && it.song);
+    const grew = items.length > queueSongs.length && queueSongs.length > 0;
+    queueSongs = items; queueSeq = d.seq || queueSeq;
+    renderQueue();
+    $("#liveText").textContent = "ao vivo · fila atualizada agora";
+    if (grew) toast("Nova música na fila 🎶");
+  } catch (e) {
+    $("#liveText").textContent = "ao vivo · tentando reconectar…";
+  }
+}
+function startQueuePoll() {
+  stopQueuePoll(); pullQueue();
+  queueTimer = setInterval(pullQueue, 4000);
+}
+function stopQueuePoll() { if (queueTimer) clearInterval(queueTimer); queueTimer = null; }
+function enterRoom(code) {
+  room = code; partyIn = true; queueSongs = [];
+  localStorage.setItem("dimensaoRoom", room);
+  $("#roomName").textContent = room;
+  $("#partyBox").classList.remove("hidden");
+  $("#roomCard").classList.add("hidden");
+  $("#liveBadge").classList.remove("hidden");
+  renderQueue(); startQueuePoll();
+}
+function leaveRoom(why) {
+  partyIn = false; stopQueuePoll(); queueSongs = [];
+  $("#partyBox").classList.add("hidden");
+  $("#roomCard").classList.remove("hidden");
+  $("#liveBadge").classList.add("hidden");
+  const msg = $("#roomMsg");
+  if (why) { msg.className = "msg err"; msg.textContent = why; }
+  else { msg.className = "msg"; msg.textContent = ""; }
+}
+$("#btnLeaveRoom").addEventListener("click", () => leaveRoom(""));
+$("#btnCopyRoom").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(room); toast("Código " + room + " copiado 📋"); }
+  catch (e) { toast("Código da sala: " + room); }
+});
 $("#btnRoom").addEventListener("click", async () => {
   const code = $("#roomCode").value.trim().toUpperCase();
   const msg = $("#roomMsg"); msg.className = "msg";
@@ -573,26 +694,25 @@ $("#btnRoom").addEventListener("click", async () => {
   $("#btnRoom").disabled = true; msg.textContent = "Procurando a sala…";
   try {
     const r = await fetch(BRIDGE + "/party/pull?code=" +
-      encodeURIComponent(code) + "&since=999999999");
+      encodeURIComponent(code) + "&since=0&_=" + Date.now(), { cache: "no-store" });
     if (r.status === 404) throw new Error(OLDROOM);
     if (!r.ok) throw new Error("a ponte respondeu " + r.status);
-    room = code; localStorage.setItem("dimensaoRoom", room);
-    $("#roomName").textContent = room;
-    $("#partyBox").classList.remove("hidden");
-    msg.className = "msg ok"; msg.textContent = "Entrou na festa 🎉 Pede aí!";
+    enterRoom(code);
+    toast("Entrou na festa 🎉 Pede aí!");
   } catch (e) {
     msg.className = "msg err"; msg.textContent = roomErr(e.message);
   } finally { $("#btnRoom").disabled = false; }
 });
 async function partyCmd(cmd) {
-  if (!room) { toast("Entra numa sala primeiro.", true); return; }
+  if (!room || !partyIn) { toast("Entra numa sala primeiro.", true); return; }
   if (navigator.vibrate) navigator.vibrate(15);
   try {
     const r = await fetch(BRIDGE + "/party/cmd", { method:"POST",
       headers:{ "Content-Type":"application/json" },
       body: JSON.stringify({ code: room, cmd }) });
     const d = await r.json().catch(() => ({}));
-    if (r.ok) toast("Comando enviado pra TV");
+    if (r.ok) toast(cmd === "toggle" ? "Pausar/tocar enviado pra TV" :
+      cmd === "next" ? "Próxima! ⏭" : "Anterior! ⏮");
     else toast(roomErr(d.error) || "Não consegui falar com a TV", true);
   } catch (e) { toast("Não consegui falar com a TV", true); }
 }
@@ -604,7 +724,7 @@ async function searchParty(q) {
   q = (q || $("#q").value).trim(); if (!q) return;
   $("#q").value = q;
   const box = $("#results");
-  box.innerHTML = '<p class="sub" style="margin-top:14px">Buscando…</p>';
+  box.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
   $("#btnSearch").disabled = true;
   try {
     const r = await fetch(BRIDGE + "/search?q=" + encodeURIComponent(q));
@@ -613,25 +733,28 @@ async function searchParty(q) {
     if (!songs.length) {
       box.innerHTML = '<p class="sub" style="margin-top:14px">Não achei nada com esse nome. ' +
         'Tenta o artista ou um pedaço do refrão.</p>'; return; }
-    box.innerHTML = songs.map((s, i) =>
-      `<div class="song"><img src="${esc(s.thumb)}" alt="" loading="lazy"
+    const inQueue = new Set(queueSongs.map((it) => it.song && it.song.id));
+    box.innerHTML = songs.map((sg, i) =>
+      `<div class="song"><img src="${esc(sg.thumb)}" alt="" loading="lazy"
           onerror="this.style.visibility='hidden'">
-        <div class="info"><div class="t">${esc(s.title)}</div>
-        <div class="a">${esc(s.artist)}${s.duration ? " · " + esc(s.duration) : ""}</div></div>
-        <button type="button" class="pedir" data-i="${i}">Pedir</button></div>`).join("");
+        <div class="info"><div class="t">${esc(sg.title)}</div>
+        <div class="a">${esc(sg.artist)}${sg.duration ? " · " + esc(sg.duration) : ""}</div></div>
+        <button type="button" class="pedir" data-i="${i}" ${inQueue.has(sg.id) ? "disabled" : ""}>${inQueue.has(sg.id) ? "Já na fila ✓" : "Pedir"}</button></div>`).join("");
     box.querySelectorAll(".pedir").forEach((b) =>
       b.addEventListener("click", async () => {
-        const s = songs[+b.dataset.i];
-        if (b.disabled || !room) return;
+        const sg = songs[+b.dataset.i];
+        if (b.disabled || !room || !partyIn) return;
         b.disabled = true; b.textContent = "Pedindo…";
         if (navigator.vibrate) navigator.vibrate(15);
         try {
           const r = await fetch(BRIDGE + "/party/push", { method:"POST",
             headers:{ "Content-Type":"application/json" },
-            body: JSON.stringify({ code: room, song: s }) });
+            body: JSON.stringify({ code: room, song: sg }) });
           const d = await r.json().catch(() => ({}));
-          if (r.ok) { b.textContent = "Na fila ✓"; toast("Entrou na fila: " + s.title); }
-          else { b.disabled = false; b.textContent = "Pedir";
+          if (r.ok) {
+            b.textContent = "Na fila ✓"; markMine(d.seq); addHistory(sg);
+            toast("Entrou na fila: " + sg.title); pullQueue();
+          } else { b.disabled = false; b.textContent = "Pedir";
             toast(roomErr(d.error) || "Não entrou na fila", true); }
         } catch (e) { b.disabled = false; b.textContent = "Pedir";
           toast("Não entrou na fila", true); }
@@ -644,6 +767,7 @@ $("#btnSearch").addEventListener("click", () => searchParty());
 $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") searchParty(); });
 document.querySelectorAll(".chip").forEach((c) =>
   c.addEventListener("click", () => searchParty(c.dataset.q)));
+renderHistory();
 
 /* ---------- aviso de instalação: só no navegador ---------- */
 (function installBanner() {
