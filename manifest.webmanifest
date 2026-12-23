@@ -2,7 +2,10 @@
   "background_color": "#1b0b33",
   "description": "Tua conta, teus perfis e tuas TVs num app só: Levyra, Violet.Play e os próximos, em LG, Android e futuramente Samsung.",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -35,5 +38,55 @@
   "scope": ".",
   "short_name": "Dimensão",
   "start_url": ".?source=pwa",
-  "theme_color": "#1b0b33"
+  "theme_color": "#1b0b33",
+  "shortcuts": [
+    {
+      "name": "Modo festa",
+      "short_name": "Festa",
+      "url": ".?source=pwa&page=party",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Controle remoto",
+      "short_name": "Controle",
+      "url": ".?source=pwa&page=remote",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Entrar na TV",
+      "short_name": "TV",
+      "url": ".?source=pwa&page=tv",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Perfis",
+      "short_name": "Perfis",
+      "url": ".?source=pwa&page=profiles",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }
