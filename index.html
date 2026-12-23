@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dimensão — lançador de dimensões</title>
+<meta name="description" content="Dimensão: tua conta, teus perfis e tuas TVs num app só. Levyra, Violet.Play e os próximos, em LG, Android e futuramente Samsung.">
+<meta name="theme-color" content="#1b0b33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dimensão">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;overflow-x:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;min-height:100dvh;
+ background:radial-gradient(120% 70% at 85% -10%,#7c3aed66,transparent 60%),
+ radial-gradient(100% 60% at -10% 30%,#ec489955,transparent 55%),
+ radial-gradient(90% 60% at 110% 85%,#22d3ee44,transparent 55%),
+ linear-gradient(165deg,#1b0b33,#2a0a4a 55%,#12062b)}
+img,svg,input,button{max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:#fff}
+.wrap{width:100%;max-width:520px;margin:0 auto;padding:20px 16px 110px}
+.hidden{display:none!important}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .orb{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;
+ font-size:30px;font-weight:800;background:linear-gradient(135deg,#7c3aed,#ec4899);
+ box-shadow:0 10px 30px #ec489966,inset 0 1px 0 #ffffff88;transform:rotate(-4deg)}
+.logo b{font-size:26px;letter-spacing:-.5px}
+.logo small{display:block;font-weight:500;opacity:.75;font-size:13px}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.8px;margin:26px 0 8px}
+h1 .grad{background:linear-gradient(90deg,#22d3ee,#a78bfa,#ec4899,#f59e0b);
+ -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{opacity:.82;line-height:1.45}
+.card{margin-top:18px;padding:20px;border-radius:26px;background:#ffffff14;
+ border:1px solid #ffffff2e;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ box-shadow:0 18px 44px #00000055,inset 0 1px 0 #ffffff33}
+.card h2{font-size:20px;margin-bottom:6px}
+label{display:block;font-size:13px;font-weight:700;opacity:.85;margin:14px 0 6px}
+.field{width:100%;padding:15px 16px;border-radius:16px;background:#00000040;
+ border:1px solid #ffffff33;outline:none}
+.field:focus{border-color:#22d3ee;box-shadow:0 0 0 3px #22d3ee44}
+.btn{width:100%;margin-top:16px;padding:16px;border-radius:18px;font-weight:800;font-size:16px;
+ background:linear-gradient(90deg,#7c3aed,#ec4899);box-shadow:0 12px 30px #ec489955}
+.btn:disabled{opacity:.55}
+.btn.ghost{background:#ffffff1a;border:1px solid #ffffff33;box-shadow:none}
+.btn.google{background:#fff;color:#1f1f1f;display:flex;align-items:center;justify-content:center;gap:10px}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0 2px;opacity:.7;font-size:13px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#ffffff33}
+.msg{margin-top:12px;font-size:14px;line-height:1.45;min-height:20px}
+.msg.err{color:#fda4af}.msg.ok{color:#6ee7b7}
+.switch{margin-top:14px;width:100%;text-align:center;opacity:.9;font-weight:700;padding:8px}
+.free{margin-top:16px;text-align:center;font-size:13px;opacity:.75}
+/* hub */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
+ font-weight:800;background:linear-gradient(135deg,#22d3ee,#7c3aed);border:2px solid #ffffff55}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.app{padding:18px 14px;border-radius:24px;text-align:left;background:#ffffff14;
+ border:1px solid #ffffff2e;backdrop-filter:blur(16px);min-width:0}
+.app .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;
+ font-size:28px;font-weight:800;margin-bottom:12px;transform:rotate(-3deg)}
+.app b{display:block;font-size:17px}
+.app span{display:block;font-size:13px;opacity:.78;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+.tag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;
+ font-size:11px;font-weight:800;background:#22d3ee33;color:#a5f3fc}
+.tag.soon{background:#f59e0b33;color:#fde68a}
+.plats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.plat{padding:8px 13px;border-radius:999px;background:#ffffff17;border:1px solid #ffffff2b;
+ font-size:13px;font-weight:700}
+.plat.soon{opacity:.75;border-style:dashed}
+/* perfis */
+.profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px;margin-top:16px}
+.profile{text-align:center;min-width:0}
+.profile .face{width:72px;height:72px;margin:0 auto;border-radius:24px;display:grid;place-items:center;
+ font-size:30px;font-weight:800;border:2px solid #ffffff44}
+.profile b{display:block;margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+.profile small{opacity:.7;font-size:12px}
+/* código TV */
+.code{width:100%;padding:16px;border-radius:18px;text-align:center;font-size:30px;font-weight:800;
+ letter-spacing:4px;text-transform:uppercase;background:#00000055;border:1px dashed #22d3ee88;outline:none}
+.cats{display:grid;gap:10px;margin-top:14px}
+.cat{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:18px;text-align:left;
+ background:#ffffff10;border:1px solid #ffffff26;min-width:0}
+.cat.on{border-color:#22d3ee;background:#22d3ee1f}
+.cat .ic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px}
+.cat b{display:block}.cat span{font-size:13px;opacity:.75;overflow-wrap:anywhere}
+/* festa */
+.room{font-size:34px;font-weight:800;letter-spacing:5px;text-align:center}
+.searchrow{display:flex;gap:10px;margin-top:14px}
+.searchrow .field{flex:1;min-width:0}
+.searchrow button{flex:none;padding:0 20px;border-radius:16px;font-weight:800;
+ background:linear-gradient(90deg,#f59e0b,#ec4899)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{padding:8px 14px;border-radius:999px;background:#ffffff17;border:1px solid #ffffff2b;font-weight:700;font-size:13px}
+.song{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border-radius:18px;
+ background:#ffffff10;border:1px solid #ffffff22;min-width:0}
+.song img{width:52px;height:52px;flex:none;border-radius:12px;object-fit:cover;background:#0006}
+.song .info{flex:1;min-width:0}
+.song .t{font-weight:700;overflow-wrap:anywhere}
+.song .a{font-size:13px;opacity:.75;overflow-wrap:anywhere}
+.song .pedir{flex:none;padding:12px 16px;border-radius:14px;font-weight:800;
+ background:linear-gradient(135deg,#2563eb,#ec4899)}
+.song .pedir:disabled{background:#16a34a}
+.dock{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:18px}
+.dock button{width:64px;height:64px;border-radius:50%;background:#ffffff1c;border:1px solid #ffffff33;
+ display:grid;place-items:center}
+.dock button.main{width:82px;height:82px;background:linear-gradient(135deg,#f59e0b,#ec4899);border:0}
+.dock svg{width:28px;height:28px;fill:#fff}
+.device{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px;border-radius:18px;
+ background:#ffffff10;border:1px solid #ffffff22;min-width:0}
+.device .ic{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:800}
+.device div{flex:1;min-width:0;overflow-wrap:anywhere}
+.device small{display:block;opacity:.7}
+.device button{flex:none;font-weight:700;opacity:.85;padding:8px}
+/* navegação */
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+ max-width:500px;margin:0 auto;display:flex;padding:8px;border-radius:24px;z-index:10;
+ background:#1b0b33d9;border:1px solid #ffffff2e;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+nav button{flex:1;min-width:0;padding:9px 2px;border-radius:16px;font-size:11px;font-weight:800;opacity:.72}
+nav button.on{opacity:1;background:linear-gradient(135deg,#7c3aed88,#ec489988)}
+nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
+.toast{position:fixed;left:16px;right:16px;bottom:104px;max-width:488px;margin:0 auto;z-index:20;
+ padding:14px 16px;border-radius:16px;background:#052e22f2;border:1px solid #34d39966;
+ font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}.toast.err{background:#3b0a18f2;border-color:#fb718566}
+@media (max-width:380px){h1{font-size:29px}.apps{gap:10px}.code{font-size:24px;letter-spacing:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ENTRADA: login Dimension obrigatório -->
+  <section id="gate">
+    <div class="logo"><div class="orb">d</div>
+      <div><b>Dimensão</b><small>lançador de dimensões</small></div></div>
+    <h1>Entra uma vez.<br><span class="grad">Todas as tuas TVs.</span></h1>
+    <p class="sub">Levyra, Violet.Play e os próximos apps — LG, Android e futuramente Samsung.
+      Uma conta, perfis únicos pra tudo, de graça.</p>
+
+    <div class="card">
+      <h2 id="gateTitle">Entrar na conta Dimension</h2>
+      <p class="sub">É a mesma conta dos apps na TV.</p>
+      <button class="btn google" id="btnGoogle" type="button">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        Entrar com Google</button>
+      <div class="or">ou com e-mail</div>
+      <label for="email">E-mail</label>
+      <input class="field" id="email" type="email" autocomplete="email" placeholder="tu@exemplo.com">
+      <label for="password">Senha</label>
+      <input class="field" id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button class="btn" id="btnAuth" type="button">Entrar</button>
+      <button class="switch" id="btnToggle" type="button">Ainda não tenho conta — criar grátis</button>
+      <p class="msg" id="gateMsg"></p>
+    </div>
+    <p class="free">De graça, sem cartão. Teus perfis e logins sincronizam entre celular e TVs.</p>
+  </section>
+
+  <!-- APP -->
+  <section id="app" class="hidden">
+    <div class="topbar">
+      <div class="logo"><div class="orb">d</div>
+        <div><b>Dimensão</b><small id="who">—</small></div></div>
+      <div class="avatar" id="avatar">?</div>
+    </div>
+
+    <div class="page" id="page-home">
+      <h1>Pra onde<br><span class="grad">a gente vai?</span></h1>
+      <div class="apps">
+        <button class="app" data-go="party" type="button">
+          <span class="ic" style="background:linear-gradient(135deg,#7c3aed,#ec4899)">L</span>
+          <b>Levyra</b><span>Música na TV, letra karaokê, festa pelo celular.</span>
+          <span class="tag">funcionando</span></button>
+        <button class="app" data-go="tv" type="button">
+          <span class="ic" style="background:linear-gradient(135deg,#6d28d9,#22d3ee)">V</span>
+          <b>Violet.Play</b><span>Xbox na nuvem, direto na TV.</span>
+          <span class="tag soon">login por código em breve</span></button>
+        <button class="app" data-go="profiles" type="button">
+          <span class="ic" style="background:linear-gradient(135deg,#db2777,#f59e0b)">◉</span>
+          <b>Perfis</b><span>Um perfil só, valendo em todos os apps.</span>
+          <span class="tag">sincronizado</span></button>
+        <button class="app" data-go="tv" type="button">
+          <span class="ic" style="background:linear-gradient(135deg,#0891b2,#7c3aed)">▣</span>
+          <b>Minhas TVs</b><span>Autoriza pelo código e vê aparelhos conectados.</span>
+          <span class="tag">funcionando</span></button>
+      </div>
+      <div class="card"><h2>Plataformas</h2>
+        <p class="sub">A mesma conta em todas.</p>
+        <div class="plats">
+          <span class="plat">LG webOS</span><span class="plat">Android TV</span>
+          <span class="plat soon">Samsung Tizen — em breve</span>
+        </div></div>
+    </div>
+
+    <div class="page hidden" id="page-tv">
+      <h1>Entrar na <span class="grad">TV</span></h1>
+      <p class="sub">Abre o app na TV, pega o código de 8 letras e autoriza aqui.</p>
+      <div class="card">
+        <input class="code" id="tvCode" inputmode="text" autocomplete="off"
+          placeholder="ABCD-EFGH" maxlength="9" aria-label="Código da TV">
+        <div class="cats" id="cats"></div>
+        <button class="btn" id="btnApprove" type="button">Autorizar esta TV</button>
+        <p class="msg" id="tvMsg"></p>
+      </div>
+      <div class="card"><h2>Aparelhos conectados</h2>
+        <div id="devices"><p class="sub">Carregando…</p></div></div>
+    </div>
+
+    <div class="page hidden" id="page-party">
+      <h1>Modo <span class="grad">festa</span></h1>
+      <p class="sub">Digita o código da sala que aparece na TV do Levyra.</p>
+      <div class="card">
+        <input class="code" id="roomCode" autocomplete="off" placeholder="ABC123"
+          maxlength="6" aria-label="Código da sala">
+        <button class="btn" id="btnRoom" type="button">Entrar na festa</button>
+        <p class="msg" id="roomMsg"></p>
+      </div>
+      <div id="partyBox" class="hidden">
+        <div class="card">
+          <p class="sub" style="text-align:center">sua sala</p>
+          <div class="room" id="roomName">—</div>
+          <div class="searchrow">
+            <input class="field" id="q" placeholder="Qual vai ser a próxima?">
+            <button id="btnSearch" type="button">Buscar</button>
+          </div>
+          <div class="chips">
+            <button class="chip" data-q="funk" type="button">funk</button>
+            <button class="chip" data-q="sertanejo" type="button">sertanejo</button>
+            <button class="chip" data-q="piseiro" type="button">piseiro</button>
+            <button class="chip" data-q="pop" type="button">pop</button>
+          </div>
+          <div id="results"></div>
+        </div>
+        <div class="card"><h2 style="text-align:center">Controle da TV</h2>
+          <div class="dock">
+            <button id="cmdPrev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+            <button class="main" id="cmdToggle" type="button" aria-label="Pausar ou tocar"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <button id="cmdNext" type="button" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+          </div></div>
+      </div>
+    </div>
+
+    <div class="page hidden" id="page-profiles">
+      <h1>Teus <span class="grad">perfis</span></h1>
+      <p class="sub">Os mesmos perfis do Levyra na TV — e dos próximos apps.
+        Criar e editar perfil é na TV; aqui tu acompanha.</p>
+      <div class="card"><div id="profilesBox"><p class="sub">Carregando…</p></div></div>
+    </div>
+
+    <div class="page hidden" id="page-account">
+      <h1>Tua <span class="grad">conta</span></h1>
+      <div class="card">
+        <h2 id="accEmail">—</h2>
+        <p class="sub">Conta Dimension · grátis pra sempre.</p>
+        <button class="btn ghost" id="btnSync" type="button">Atualizar perfis e aparelhos</button>
+        <button class="btn ghost" id="btnLogout" type="button">Sair</button>
+        <p class="msg" id="accMsg"></p>
+      </div>
+      <div class="card"><h2>Instalar no celular</h2>
+        <p class="sub">No menu do navegador, toca em <b>Adicionar à tela inicial</b> —
+          o Dimensão vira um app de verdade, com ícone e tela cheia.</p></div>
+    </div>
+  </section>
+</div>
+
+<nav id="nav" class="hidden">
+  <button data-page="home" class="on" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Início</button>
+  <button data-page="tv" type="button"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v11a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>TV</button>
+  <button data-page="party" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 109 17c0-2.2 1.8-4 4-4V7h6V3z"/></svg>Festa</button>
+  <button data-page="profiles" type="button"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 10-5-5 5 5 0 005 5zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>Perfis</button>
+  <button data-page="account" type="button"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 5h-2v6h2zm0 8h-2v2h2z"/></svg>Conta</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const SUPABASE_URL = "https://zbfubfxlmjjbdfgxlskn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kd0R-P1JlqVLmAg3JlRoiw_zILpoB7q";
+const BRIDGE = "https://levyra-ponte.joaomigueljulio3.workers.dev";
+const APPS = [
+  { id:"levyra", name:"Levyra", desc:"Música na TV — LG e Android", letter:"L",
+    grad:"linear-gradient(135deg,#7c3aed,#ec4899)", ready:true },
+  { id:"violet-play", name:"Violet.Play", desc:"Xbox na nuvem na TV", letter:"V",
+    grad:"linear-gradient(135deg,#6d28d9,#22d3ee)", ready:false },
+  { id:"dimension", name:"Dimension", desc:"Próximos apps · Samsung em breve", letter:"d",
+    grad:"linear-gradient(135deg,#db2777,#f59e0b)", ready:false },
+];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g,
+  (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+let toastTimer = null;
+function toast(m, err) {
+  const t = $("#toast"); t.textContent = m;
+  t.className = "toast show" + (err ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = "toast"; }, 3600);
+}
+
+/* ---------- sessão ---------- */
+let session = null;
+try { session = JSON.parse(localStorage.getItem("dimensaoSession")); } catch (e) {}
+function saveSession(d) {
+  session = d ? { access_token: d.access_token, refresh_token: d.refresh_token,
+    exp: Date.now() + (d.expires_in || 3600) * 1000,
+    user: { id: d.user && d.user.id, email: d.user && d.user.email } } : null;
+  if (session) localStorage.setItem("dimensaoSession", JSON.stringify(session));
+  else localStorage.removeItem("dimensaoSession");
+  render();
+}
+async function sb(path, opts) {
+  const r = await fetch(SUPABASE_URL + path, { ...(opts || {}), headers: {
+    apikey: SUPABASE_KEY,
+    Authorization: "Bearer " + ((session && session.access_token) || SUPABASE_KEY),
+    "Content-Type": "application/json", ...((opts && opts.headers) || {}) } });
+  const text = await r.text();
+  let data = null; try { data = text ? JSON.parse(text) : null; } catch (e) {}
+  if (!r.ok) throw new Error((data && (data.msg || data.message ||
+    data.error_description || data.error)) || ("Supabase respondeu " + r.status));
+  return data;
+}
+async function refreshIfNeeded() {
+  if (!session) return false;
+  if (session.exp > Date.now() + 60000) return true;
+  try {
+    const d = await sb("/auth/v1/token?grant_type=refresh_token",
+      { method:"POST", body: JSON.stringify({ refresh_token: session.refresh_token }) });
+    saveSession(d); return true;
+  } catch (e) { saveSession(null); return false; }
+}
+
+/* volta do Google: tokens vêm no # da URL */
+(function catchOAuth() {
+  if (!location.hash || location.hash.indexOf("access_token=") < 0) return;
+  const h = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, "", location.pathname + location.search);
+  if (!h.get("access_token")) return;
+  fetch(SUPABASE_URL + "/auth/v1/user", { headers: {
+      apikey: SUPABASE_KEY, Authorization: "Bearer " + h.get("access_token") } })
+    .then((r) => r.json()).then((user) => {
+      saveSession({ access_token: h.get("access_token"),
+        refresh_token: h.get("refresh_token"),
+        expires_in: +h.get("expires_in") || 3600, user });
+      toast("Entrou com Google 💚");
+    }).catch(() => toast("Não consegui confirmar o login do Google.", true));
+})();
+
+/* ---------- entrada ---------- */
+let authMode = "login";
+$("#btnToggle").addEventListener("click", () => {
+  authMode = authMode === "login" ? "signup" : "login";
+  $("#gateTitle").textContent = authMode === "signup"
+    ? "Criar conta Dimension" : "Entrar na conta Dimension";
+  $("#btnAuth").textContent = authMode === "signup" ? "Criar minha conta grátis" : "Entrar";
+  $("#btnToggle").textContent = authMode === "signup"
+    ? "Já tenho conta — entrar" : "Ainda não tenho conta — criar grátis";
+});
+$("#btnAuth").addEventListener("click", async () => {
+  const email = $("#email").value.trim().toLowerCase(), password = $("#password").value;
+  const msg = $("#gateMsg"); msg.className = "msg";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    msg.className = "msg err"; msg.textContent = "Confere o e-mail."; return; }
+  if (password.length < 6) {
+    msg.className = "msg err";
+    msg.textContent = "A senha precisa de pelo menos 6 caracteres."; return; }
+  $("#btnAuth").disabled = true;
+  msg.textContent = authMode === "signup" ? "Criando tua conta…" : "Entrando…";
+  try {
+    const d = authMode === "signup"
+      ? await sb("/auth/v1/signup", { method:"POST", body: JSON.stringify({ email, password }) })
+      : await sb("/auth/v1/token?grant_type=password",
+          { method:"POST", body: JSON.stringify({ email, password }) });
+    if (!d || !d.access_token) {
+      msg.className = "msg ok";
+      msg.textContent = "Conta criada. Confirma o e-mail que chegou pra ti e depois entra aqui.";
+    } else saveSession(d);
+  } catch (e) {
+    msg.className = "msg err"; msg.textContent = "Não deu: " + e.message;
+  } finally { $("#btnAuth").disabled = false; }
+});
+$("#btnGoogle").addEventListener("click", async () => {
+  const msg = $("#gateMsg"); msg.className = "msg";
+  msg.textContent = "Abrindo o Google…";
+  const redirect = location.origin + location.pathname;
+  const url = SUPABASE_URL + "/auth/v1/authorize?provider=google&redirect_to=" +
+    encodeURIComponent(redirect);
+  try {
+    /* se o provedor não estiver ativado, o Supabase responde erro em JSON */
+    const r = await fetch(url, { redirect: "manual" });
+    if (r.type === "opaqueredirect" || (r.status >= 300 && r.status < 400)) {
+      location.href = url; return;
+    }
+    const d = await r.json().catch(() => null);
+    throw new Error((d && (d.msg || d.message || d.error_description)) ||
+      ("respondeu " + r.status));
+  } catch (e) {
+    msg.className = "msg err";
+    msg.textContent = "O login com Google ainda não foi ativado na conta Dimension " +
+      "(" + e.message + "). Entra com e-mail por enquanto — a ativação é rapidinha " +
+      "no painel, passo a passo no README do projeto.";
+  }
+});
+$("#btnLogout").addEventListener("click", () => saveSession(null));
+
+/* ---------- navegação ---------- */
+function go(page) {
+  document.querySelectorAll(".page").forEach((p) =>
+    p.classList.toggle("hidden", p.id !== "page-" + page));
+  document.querySelectorAll("#nav button").forEach((b) =>
+    b.classList.toggle("on", b.dataset.page === page));
+  window.scrollTo(0, 0);
+  if (page === "profiles") loadProfiles();
+  if (page === "tv") loadDevices();
+}
+document.querySelectorAll("#nav button").forEach((b) =>
+  b.addEventListener("click", () => go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach((b) =>
+  b.addEventListener("click", () => go(b.dataset.go)));
+
+/* ---------- autorizar TV ---------- */
+let chosenApp = "levyra";
+function renderCats() {
+  $("#cats").innerHTML = APPS.map((a) =>
+    `<button type="button" class="cat ${a.id === chosenApp ? "on" : ""}" data-app="${a.id}">
+      <span class="ic" style="background:${a.grad}">${a.letter}</span>
+      <span><b>${esc(a.name)}</b><span>${esc(a.desc)}${a.ready ? "" : " · em breve"}</span></span>
+    </button>`).join("");
+  document.querySelectorAll(".cat").forEach((el) =>
+    el.addEventListener("click", () => { chosenApp = el.dataset.app; renderCats(); }));
+}
+$("#tvCode").addEventListener("input", (e) => {
+  let v = e.target.value.toUpperCase().replace(/[^A-Z2-9]/g, "").slice(0, 8);
+  e.target.value = v.length > 4 ? v.slice(0, 4) + "-" + v.slice(4) : v;
+});
+$("#btnApprove").addEventListener("click", async () => {
+  const msg = $("#tvMsg"); msg.className = "msg";
+  const code = $("#tvCode").value.trim().toUpperCase();
+  if (!/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(code)) {
+    msg.className = "msg err";
+    msg.textContent = "O código tem 8 letras/números, tipo ABCD-EFGH."; return; }
+  $("#btnApprove").disabled = true; msg.textContent = "Conferindo o código…";
+  try {
+    if (!(await refreshIfNeeded())) throw new Error("tua sessão expirou, entra de novo");
+    const info = await sb("/rest/v1/rpc/tv_code_info",
+      { method:"POST", body: JSON.stringify({ p_code: code }) });
+    if (!info || !info.ok) throw new Error((info && info.error) || "código não encontrado");
+    if (info.app !== chosenApp) {
+      const real = APPS.find((a) => a.id === info.app);
+      throw new Error("esse código é do " + (real ? real.name : info.app) +
+        " — troca a categoria pra autorizar certo.");
+    }
+    const r = await sb("/rest/v1/rpc/tv_code_approve", { method:"POST",
+      body: JSON.stringify({ p_code: code, p_app: chosenApp,
+        p_refresh_token: session.refresh_token }) });
+    if (!r || !r.ok) throw new Error((r && r.error) || "não consegui autorizar");
+    msg.className = "msg ok";
+    msg.textContent = "Pronto! A TV (" + r.device_name + ") vai entrar sozinha no " +
+      (APPS.find((a) => a.id === r.app) || {}).name + ".";
+    $("#tvCode").value = ""; loadDevices();
+  } catch (e) {
+    msg.className = "msg err"; msg.textContent = "Não deu: " + e.message;
+  } finally { $("#btnApprove").disabled = false; }
+});
+async function loadDevices() {
+  const box = $("#devices");
+  try {
+    if (!(await refreshIfNeeded())) return;
+    const rows = await sb("/rest/v1/rpc/tv_devices_list", { method:"POST", body:"{}" });
+    if (!rows || !rows.length) {
+      box.innerHTML = '<p class="sub">Nenhuma TV ainda. Autoriza a primeira pelo código aqui em cima.</p>';
+      return;
+    }
+    box.innerHTML = rows.map((d) => {
+      const app = APPS.find((a) => a.id === d.app) || APPS[2];
+      return `<div class="device"><span class="ic" style="background:${app.grad}">${app.letter}</span>
+        <div><b>${esc(d.device_name)}</b> · ${esc(app.name)}
+        <small>conectada em ${new Date(d.created_at).toLocaleDateString("pt-BR")}</small></div>
+        <button type="button" data-remove="${esc(d.id)}">Tirar</button></div>`;
+    }).join("");
+    box.querySelectorAll("[data-remove]").forEach((el) =>
+      el.addEventListener("click", async () => {
+        await sb("/rest/v1/rpc/tv_device_remove",
+          { method:"POST", body: JSON.stringify({ p_id: el.dataset.remove }) });
+        loadDevices(); toast("Aparelho tirado da lista.");
+      }));
+  } catch (e) {
+    box.innerHTML = '<p class="sub">Não consegui carregar os aparelhos agora.</p>';
+  }
+}
+
+/* ---------- perfis sincronizados ---------- */
+async function loadProfiles() {
+  const box = $("#profilesBox");
+  try {
+    if (!(await refreshIfNeeded())) return;
+    const rows = await sb("/rest/v1/levyra_sync?select=doc_id,data,deleted" +
+      "&doc_id=eq.profiles", { method:"GET" });
+    const doc = rows && rows[0] && !rows[0].deleted ? rows[0].data : null;
+    const list = (doc && (doc.profiles || doc.list)) || [];
+    if (!list.length) {
+      box.innerHTML = '<p class="sub">Nenhum perfil sincronizado ainda. ' +
+        'Entra na conta Dimension no Levyra da TV que os perfis aparecem aqui.</p>';
+      return;
+    }
+    box.innerHTML = '<div class="profiles">' + list.map((p) =>
+      `<div class="profile">
+        <div class="face" style="background:${esc(p.color || "#7c3aed")}">
+          ${esc(String(p.name || "?").slice(0, 1).toUpperCase())}</div>
+        <b>${esc(p.name || "Perfil")}</b>
+        <small>${esc(p.theme || "aurora")}</small></div>`).join("") + "</div>" +
+      '<p class="sub" style="margin-top:14px">Valem pro Levyra hoje e pros próximos apps, ' +
+      'em LG, Android e Samsung quando chegar.</p>';
+  } catch (e) {
+    box.innerHTML = '<p class="sub">Não consegui carregar os perfis agora.</p>';
+  }
+}
+$("#btnSync").addEventListener("click", async () => {
+  await Promise.all([loadProfiles(), loadDevices()]);
+  $("#accMsg").className = "msg ok"; $("#accMsg").textContent = "Atualizado 💚";
+});
+
+/* ---------- festa ---------- */
+let room = localStorage.getItem("dimensaoRoom") || "";
+if (room) $("#roomCode").value = room;
+const OLDROOM = "Essa sala é antiga ou expirou. Abre o Modo festa de novo na TV e pega o código novo.";
+function roomErr(e) { return /sala nao encontrada|expirad/i.test(String(e || "")) ? OLDROOM : e; }
+$("#btnRoom").addEventListener("click", async () => {
+  const code = $("#roomCode").value.trim().toUpperCase();
+  const msg = $("#roomMsg"); msg.className = "msg";
+  if (!/^[A-HJ-KM-NP-Z2-9]{6}$/.test(code)) {
+    msg.className = "msg err";
+    msg.textContent = "O código da sala tem 6 letras/números, tipo ABC123."; return; }
+  $("#btnRoom").disabled = true; msg.textContent = "Procurando a sala…";
+  try {
+    const r = await fetch(BRIDGE + "/party/pull?code=" +
+      encodeURIComponent(code) + "&since=999999999");
+    if (r.status === 404) throw new Error(OLDROOM);
+    if (!r.ok) throw new Error("a ponte respondeu " + r.status);
+    room = code; localStorage.setItem("dimensaoRoom", room);
+    $("#roomName").textContent = room;
+    $("#partyBox").classList.remove("hidden");
+    msg.className = "msg ok"; msg.textContent = "Entrou na festa 🎉 Pede aí!";
+  } catch (e) {
+    msg.className = "msg err"; msg.textContent = roomErr(e.message);
+  } finally { $("#btnRoom").disabled = false; }
+});
+async function partyCmd(cmd) {
+  if (!room) { toast("Entra numa sala primeiro.", true); return; }
+  if (navigator.vibrate) navigator.vibrate(15);
+  try {
+    const r = await fetch(BRIDGE + "/party/cmd", { method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ code: room, cmd }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) toast("Comando enviado pra TV");
+    else toast(roomErr(d.error) || "Não consegui falar com a TV", true);
+  } catch (e) { toast("Não consegui falar com a TV", true); }
+}
+$("#cmdPrev").addEventListener("click", () => partyCmd("prev"));
+$("#cmdToggle").addEventListener("click", () => partyCmd("toggle"));
+$("#cmdNext").addEventListener("click", () => partyCmd("next"));
+let songs = [];
+async function searchParty(q) {
+  q = (q || $("#q").value).trim(); if (!q) return;
+  $("#q").value = q;
+  const box = $("#results");
+  box.innerHTML = '<p class="sub" style="margin-top:14px">Buscando…</p>';
+  $("#btnSearch").disabled = true;
+  try {
+    const r = await fetch(BRIDGE + "/search?q=" + encodeURIComponent(q));
+    const d = await r.json();
+    songs = (d.songs || []).slice(0, 12);
+    if (!songs.length) {
+      box.innerHTML = '<p class="sub" style="margin-top:14px">Não achei nada com esse nome. ' +
+        'Tenta o artista ou um pedaço do refrão.</p>'; return; }
+    box.innerHTML = songs.map((s, i) =>
+      `<div class="song"><img src="${esc(s.thumb)}" alt="" loading="lazy"
+          onerror="this.style.visibility='hidden'">
+        <div class="info"><div class="t">${esc(s.title)}</div>
+        <div class="a">${esc(s.artist)}${s.duration ? " · " + esc(s.duration) : ""}</div></div>
+        <button type="button" class="pedir" data-i="${i}">Pedir</button></div>`).join("");
+    box.querySelectorAll(".pedir").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const s = songs[+b.dataset.i];
+        if (b.disabled || !room) return;
+        b.disabled = true; b.textContent = "Pedindo…";
+        if (navigator.vibrate) navigator.vibrate(15);
+        try {
+          const r = await fetch(BRIDGE + "/party/push", { method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body: JSON.stringify({ code: room, song: s }) });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok) { b.textContent = "Na fila ✓"; toast("Entrou na fila: " + s.title); }
+          else { b.disabled = false; b.textContent = "Pedir";
+            toast(roomErr(d.error) || "Não entrou na fila", true); }
+        } catch (e) { b.disabled = false; b.textContent = "Pedir";
+          toast("Não entrou na fila", true); }
+      }));
+  } catch (e) {
+    box.innerHTML = '<p class="sub" style="margin-top:14px">A busca não respondeu. Tenta de novo.</p>';
+  } finally { $("#btnSearch").disabled = false; }
+}
+$("#btnSearch").addEventListener("click", () => searchParty());
+$("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") searchParty(); });
+document.querySelectorAll(".chip").forEach((c) =>
+  c.addEventListener("click", () => searchParty(c.dataset.q)));
+
+/* ---------- render / arranque ---------- */
+function render() {
+  const logged = !!session;
+  $("#gate").classList.toggle("hidden", logged);
+  $("#app").classList.toggle("hidden", !logged);
+  $("#nav").classList.toggle("hidden", !logged);
+  if (logged) {
+    const email = (session.user && session.user.email) || "";
+    $("#who").textContent = email;
+    $("#accEmail").textContent = email;
+    $("#avatar").textContent = (email.slice(0, 1) || "?").toUpperCase();
+    renderCats(); go("home");
+  }
+}
+const params = new URLSearchParams(location.search);
+if (params.get("code")) $("#tvCode").value = params.get("code").toUpperCase();
+if (params.get("app") && APPS.some((a) => a.id === params.get("app")))
+  chosenApp = params.get("app");
+if (params.get("room")) $("#roomCode").value = params.get("room").toUpperCase();
+render();
+refreshIfNeeded();
+if ("serviceWorker" in navigator)
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
