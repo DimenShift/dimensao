@@ -128,11 +128,46 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
  padding:14px 16px;border-radius:16px;background:#052e22f2;border:1px solid #34d39966;
  font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}.toast.err{background:#3b0a18f2;border-color:#fb718566}
-@media (max-width:380px){h1{font-size:29px}.apps{gap:10px}.code{font-size:24px;letter-spacing:2px}}
+/* aviso de instalação (só no navegador) */
+.install{margin-bottom:18px;padding:18px;border-radius:26px;min-width:0;
+ background:linear-gradient(145deg,#7c3aed3d,#ec48992e),#ffffff12;
+ border:1px solid #f0abfc66;box-shadow:0 18px 44px #00000055,inset 0 1px 0 #ffffff40}
+.install h2{font-size:21px;line-height:1.2;overflow-wrap:anywhere}
+.install p{margin-top:7px;line-height:1.45;opacity:.88;overflow-wrap:anywhere}
+.install .steps{display:grid;gap:10px;margin-top:14px}
+.install .step{padding:13px 14px;border-radius:18px;background:#12062b66;
+ border:1px solid #ffffff26;min-width:0;overflow-wrap:anywhere}
+.install .step b{display:block;margin-bottom:4px}
+.install .step span{font-size:14px;line-height:1.45;opacity:.88}
+.install .step.mine{border-color:#22d3ee99;background:#22d3ee1c}
+.install .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.install .row .btn{width:auto;flex:1 1 180px;margin-top:0;min-width:0}
+.install .skip{flex:1 1 150px;padding:13px;border-radius:16px;font-weight:700;
+ background:#ffffff14;border:1px solid #ffffff2e;min-width:0}
+@media (max-width:380px){h1{font-size:29px}.apps{gap:10px}.code{font-size:24px;letter-spacing:2px}
+ .install{padding:15px}.install h2{font-size:19px}}
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <!-- AVISO: instalar como web app (some quando já está instalado) -->
+  <aside class="install hidden" id="installBanner" aria-label="Instalar o Dimensão como web app">
+    <h2>Instala o Dimensão como web app 📱</h2>
+    <p>Tu tá no navegador. Instalado, ele ganha ícone na tela inicial,
+      abre em tela cheia e fica igualzinho a um app de verdade — de graça.</p>
+    <div class="steps">
+      <div class="step" id="stepAndroid"><b>Android</b>
+        <span>Menu <b>⋮</b> do navegador → <b>Instalar app</b>
+          (ou <b>Adicionar à tela inicial</b>) → confirmar.</span></div>
+      <div class="step" id="stepIos"><b>iPhone / iPad (iOS)</b>
+        <span>Botão <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b> → <b>Adicionar</b>.</span></div>
+    </div>
+    <div class="row">
+      <button class="btn hidden" id="btnInstall" type="button">Instalar agora</button>
+      <button class="skip" id="btnSkipInstall" type="button">Continuar assim mesmo</button>
+    </div>
+  </aside>
 
   <!-- ENTRADA: login Dimension obrigatório -->
   <section id="gate">
@@ -607,6 +642,43 @@ $("#btnSearch").addEventListener("click", () => searchParty());
 $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") searchParty(); });
 document.querySelectorAll(".chip").forEach((c) =>
   c.addEventListener("click", () => searchParty(c.dataset.q)));
+
+/* ---------- aviso de instalação: só no navegador ---------- */
+(function installBanner() {
+  const standalone =
+    (window.matchMedia && matchMedia("(display-mode: standalone)").matches) ||
+    navigator.standalone === true;
+  if (standalone) return; /* já é web app: aviso nem aparece */
+  let dismissed = false;
+  try { dismissed = sessionStorage.getItem("dimensaoInstallDismissed") === "1"; }
+  catch (e) {}
+  if (dismissed) return;
+  const banner = $("#installBanner");
+  const ua = navigator.userAgent || "";
+  const isIos = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  if (isIos) $("#stepIos").classList.add("mine");
+  if (isAndroid) $("#stepAndroid").classList.add("mine");
+  banner.classList.remove("hidden");
+  /* Android/Chrome oferece instalação direta: botão aparece quando der */
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault(); deferred = e;
+    $("#btnInstall").classList.remove("hidden");
+  });
+  $("#btnInstall").addEventListener("click", async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    try { await deferred.userChoice; } catch (e) {}
+    deferred = null; $("#btnInstall").classList.add("hidden");
+  });
+  window.addEventListener("appinstalled", () => banner.classList.add("hidden"));
+  $("#btnSkipInstall").addEventListener("click", () => {
+    banner.classList.add("hidden");
+    try { sessionStorage.setItem("dimensaoInstallDismissed", "1"); } catch (e) {}
+  });
+})();
 
 /* ---------- render / arranque ---------- */
 function render() {
