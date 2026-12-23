@@ -771,14 +771,33 @@ renderHistory();
 
 /* ---------- aviso de instalação: só no navegador ---------- */
 (function installBanner() {
+  const LS_INSTALLED = "dimensaoInstalled";
+  const LS_DISMISSED = "dimensaoInstallDismissedAt";
+  const markInstalled = () => {
+    try { localStorage.setItem(LS_INSTALLED, "1"); } catch (e) {}
+  };
+  /* Detecção completa de web app instalado:
+     - display-mode standalone/fullscreen/minimal-ui/window-controls-overlay
+       (Firefox Android nem sempre reporta "standalone")
+     - navigator.standalone (iOS)
+     - referrer android-app:// (aberto pelo ícone/TWA)
+     - ?source=pwa no start_url do manifest (aberto pelo ícone)
+     - marca permanente: já abriu instalado uma vez, nunca mais avisa */
+  const modes = ["standalone", "fullscreen", "minimal-ui", "window-controls-overlay"];
   const standalone =
-    (window.matchMedia && matchMedia("(display-mode: standalone)").matches) ||
-    navigator.standalone === true;
-  if (standalone) return; /* já é web app: aviso nem aparece */
-  let dismissed = false;
-  try { dismissed = sessionStorage.getItem("dimensaoInstallDismissed") === "1"; }
-  catch (e) {}
-  if (dismissed) return;
+    (window.matchMedia && modes.some((m) => matchMedia("(display-mode: " + m + ")").matches)) ||
+    navigator.standalone === true ||
+    /^android-app:\/\//.test(document.referrer || "") ||
+    new URLSearchParams(location.search).get("source") === "pwa";
+  if (standalone) { markInstalled(); return; }
+  let installed = false, dismissedAt = 0;
+  try {
+    installed = localStorage.getItem(LS_INSTALLED) === "1";
+    dismissedAt = Number(localStorage.getItem(LS_DISMISSED) || 0);
+  } catch (e) {}
+  if (installed) return; /* já instalou: aviso nunca mais */
+  /* "Continuar assim mesmo": some por 14 dias, não volta toda abertura */
+  if (dismissedAt && Date.now() - dismissedAt < 14 * 24 * 60 * 60 * 1000) return;
   const banner = $("#installBanner");
   const ua = navigator.userAgent || "";
   const isIos = /iPhone|iPad|iPod/i.test(ua) ||
@@ -796,13 +815,22 @@ renderHistory();
   $("#btnInstall").addEventListener("click", async () => {
     if (!deferred) return;
     deferred.prompt();
-    try { await deferred.userChoice; } catch (e) {}
+    try {
+      const choice = await deferred.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        markInstalled();
+        banner.classList.add("hidden");
+      }
+    } catch (e) {}
     deferred = null; $("#btnInstall").classList.add("hidden");
   });
-  window.addEventListener("appinstalled", () => banner.classList.add("hidden"));
+  window.addEventListener("appinstalled", () => {
+    markInstalled();
+    banner.classList.add("hidden");
+  });
   $("#btnSkipInstall").addEventListener("click", () => {
     banner.classList.add("hidden");
-    try { sessionStorage.setItem("dimensaoInstallDismissed", "1"); } catch (e) {}
+    try { localStorage.setItem(LS_DISMISSED, String(Date.now())); } catch (e) {}
   });
 })();
 

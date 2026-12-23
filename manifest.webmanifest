@@ -2,6 +2,7 @@
   "background_color": "#1b0b33",
   "description": "Tua conta, teus perfis e tuas TVs num app só: Levyra, Violet.Play e os próximos, em LG, Android e futuramente Samsung.",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -33,6 +34,6 @@
   "orientation": "portrait",
   "scope": ".",
   "short_name": "Dimensão",
-  "start_url": ".",
+  "start_url": ".?source=pwa",
   "theme_color": "#1b0b33"
 }
