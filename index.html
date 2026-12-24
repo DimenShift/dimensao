@@ -1514,8 +1514,11 @@ function startYtConnect(profileId) {
       "que sincroniza pra cá — sem código aqui no Dimensão.");
   }
   const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
-  sessionStorage.setItem("dimensaoYtState",
-    JSON.stringify({ state, profileId }));
+  /* localStorage, nao sessionStorage: no Firefox mobile/PWA o popup
+     vira outra aba e o sessionStorage fica na aba original — o
+     retorno caia sem estado e sumia calado ("conectei e nada"). */
+  localStorage.setItem("dimensaoYtState",
+    JSON.stringify({ state, profileId, at: Date.now() }));
   ytConnectingId = profileId;
   const url = "https://accounts.google.com/o/oauth2/v2/auth?" +
     new URLSearchParams({
@@ -1532,44 +1535,70 @@ function startYtConnect(profileId) {
     'Google e volta pra cá sozinho.</p>' +
     '<button class="btn ghost" type="button" id="btnYtCancel">Cancelar</button>';
   $("#btnYtCancel").addEventListener("click", () => {
-    stopYtPoll(); sessionStorage.removeItem("dimensaoYtState");
+    stopYtPoll(); localStorage.removeItem("dimensaoYtState");
     ytMsg("Conexão cancelada.", true); });
-  const pop = window.open(url, "dimensaoGoogle",
-    "width=520,height=640");
-  if (!pop) location.href = url; // popup barrado: vai e volta (fragmento)
+  /* SEM popup: no Firefox mobile ele vira outra aba, o Google corta
+     o window.opener (COOP) e o retorno nunca chegava nesta aba.
+     Redirect na MESMA aba: vai pro Google e a ponte devolve pra ca
+     com os tokens no fragmento. */
+  location.href = url;
 }
+function ytSavedState() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem("dimensaoYtState")); }
+  catch (e) {}
+  if (saved && Date.now() - (saved.at || 0) > 15 * 60 * 1000) saved = null;
+  return saved;
+}
+/* compat: retorno antigo por postMessage ainda funciona */
 window.addEventListener("message", (e) => {
   if (e.origin !== BRIDGE || !e.data ||
       e.data.type !== "dimensao-yt-auth") return;
-  let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem("dimensaoYtState")); }
-  catch (err) {}
+  const saved = ytSavedState();
   if (!saved || e.data.state !== saved.state) return;
-  sessionStorage.removeItem("dimensaoYtState");
+  localStorage.removeItem("dimensaoYtState");
   if (e.data.error) { stopYtPoll(); return ytMsg(e.data.error); }
   finishYtConnect(saved.profileId, e.data);
 });
-/* volta do redirect (sem popup): tokens no fragmento, limpa na hora */
+/* volta do redirect: tokens no fragmento, limpa na hora */
 (function ytRedirectBack() {
   if (!location.hash.includes("yt=")) return;
   const q = new URLSearchParams(location.hash.slice(1));
-  history.replaceState(null, "", location.pathname + location.search);
-  let saved = null;
-  try { saved = JSON.parse(sessionStorage.getItem("dimensaoYtState")); }
-  catch (e) {}
-  if (!saved || q.get("state") !== saved.state) return;
-  sessionStorage.removeItem("dimensaoYtState");
-  const go2 = () => finishYtConnect(saved.profileId, {
-    access_token: q.get("access_token"),
-    refresh_token: q.get("refresh_token"),
-    expires_in: +q.get("expires_in") || 3600 });
+  history.replaceState(null, "", location.pathname + "?page=account");
+  const saved = ytSavedState();
+  const run = async () => {
+    go("account");
+    if (!saved || q.get("state") !== saved.state) {
+      localStorage.removeItem("dimensaoYtState");
+      return ytMsg("O Google confirmou, mas o retorno não casou com " +
+        "este aparelho. Toca em Conectar YouTube de novo — agora vai " +
+        "e volta na mesma aba.");
+    }
+    localStorage.removeItem("dimensaoYtState");
+    if (q.get("error")) return ytMsg(q.get("error"));
+    if (!q.get("access_token"))
+      return ytMsg("O Google não devolveu a autorização. Tenta de novo.");
+    ytMsg("Google confirmou 💚 Sincronizando pro perfil…", true);
+    await finishYtConnect(saved.profileId, {
+      access_token: q.get("access_token"),
+      refresh_token: q.get("refresh_token"),
+      expires_in: +q.get("expires_in") || 3600 });
+  };
   if (document.readyState === "loading")
-    document.addEventListener("DOMContentLoaded", () =>
-      setTimeout(go2, 800));
-  else setTimeout(go2, 800);
+    document.addEventListener("DOMContentLoaded", () => setTimeout(run, 300));
+  else setTimeout(run, 300);
 })();
 async function finishYtConnect(profileId, d) {
-  const auth = { access: d.access_token, refresh: d.refresh_token || null,
+  /* Google so manda refresh na 1a concessao (prompt=consent forca,
+     mas se vier sem, preserva o refresh ja sincronizado) */
+  let oldRefresh = null;
+  try {
+    const old = await dimDocGet("secret:" + profileId);
+    if (old && old.levyraAuth)
+      oldRefresh = (JSON.parse(old.levyraAuth) || {}).refresh || null;
+  } catch (e) {}
+  const auth = { access: d.access_token,
+    refresh: d.refresh_token || oldRefresh,
     exp: Date.now() + (d.expires_in || 3600) * 1000 };
   let account = { name: "Conta conectada", photo: "" };
   try {
@@ -1582,6 +1611,9 @@ async function finishYtConnect(profileId, d) {
       levyraAuth: JSON.stringify(auth),
       levyraAccount: JSON.stringify(account),
     });
+    /* confere relendo: so diz "conectado" se gravou de verdade */
+    const back = ytSecretInfo(await dimDocGet("secret:" + profileId));
+    if (!back) throw new Error("gravou mas não voltou na leitura");
   } catch (e) {
     stopYtPoll();
     return ytMsg("YouTube confirmou, mas não consegui sincronizar (" +
