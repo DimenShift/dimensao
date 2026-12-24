@@ -344,6 +344,45 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
 
 @media (max-width:380px){h1{font-size:29px}.apps{gap:10px}.code{font-size:24px;letter-spacing:2px}
  .install{padding:15px}.install h2{font-size:19px}}
+
+/* ===== ideias 2-10: duelo, letra, voz, resumo, biblioteca ===== */
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin-top:14px}
+.duel .side{min-width:0;padding:14px 10px;border-radius:22px;text-align:center;
+ background:#ffffff12;border:2px solid #ffffff2b;color:#fff}
+.duel .side.leading{border-color:#fbbf24;background:#f59e0b22}
+.duel .side.mine{border-color:#34d399}
+.duel .side img{width:100%;max-width:120px;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#0006}
+.duel .side b{display:block;margin-top:9px;overflow-wrap:anywhere;line-height:1.25}
+.duel .side span{display:block;font-size:12.5px;opacity:.78;overflow-wrap:anywhere;margin-top:3px}
+.duel .vs{align-self:center;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+ font-weight:900;font-style:italic;background:linear-gradient(135deg,#f59e0b,#ec4899);flex:none}
+.duel .votes{font-size:22px;font-weight:900;margin-top:8px}
+.duelbar{height:12px;border-radius:99px;overflow:hidden;background:#22d3ee55;margin-top:14px;display:flex}
+.duelbar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#ec4899);transition:width .4s}
+.micbtn{width:100%;margin-top:12px;padding:15px;border-radius:18px;font-weight:900;font-size:16px;
+ background:linear-gradient(90deg,#059669,#22d3ee);color:#fff}
+.micbtn.listening{background:linear-gradient(90deg,#dc2626,#ec4899);animation:pulse 1.2s infinite}
+.lyrics{position:relative;margin-top:14px;max-height:52dvh;overflow-y:auto;padding:6px 2px;scroll-behavior:smooth}
+.lyrics p{padding:7px 10px;border-radius:12px;font-size:18px;line-height:1.35;opacity:.55;overflow-wrap:anywhere}
+.lyrics p.on{opacity:1;font-weight:900;font-size:21px;background:#ffffff1c;color:#fde68a}
+.lyrics p.plain{opacity:.9;font-size:16px;white-space:pre-wrap}
+.statgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{padding:13px 8px;border-radius:18px;background:#ffffff10;border:1px solid #ffffff22;text-align:center;min-width:0}
+.stat b{display:block;font-size:23px}.stat span{font-size:11.5px;opacity:.75;overflow-wrap:anywhere}
+.profchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.profchip{padding:9px 14px;border-radius:999px;font-weight:800;background:#ffffff14;border:2px solid #ffffff2b;min-width:0}
+.profchip.on{border-color:#fbbf24;background:#f59e0b2b}
+.plist{margin-top:14px;padding:16px;border-radius:22px;background:#ffffff0d;border:1px solid #ffffff22;min-width:0}
+.plist h3{overflow-wrap:anywhere}.plist .sub{font-size:13px}
+.minibtn{padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px;background:#ffffff1a;border:1px solid #ffffff33}
+.rowwrap{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.rowwrap .minibtn{flex:1 1 130px;min-width:0}
+.wakebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wakebtns button{padding:16px 10px;border-radius:18px;font-weight:900;background:#ffffff14;
+ border:1px solid #ffffff30;min-width:0;overflow-wrap:anywhere}
+.wakebtns button:active{transform:scale(.97)}
+@media (max-width:420px){.duel{gap:7px}.duel .vs{width:36px;height:36px;font-size:13px}
+ .lyrics p{font-size:16px}.lyrics p.on{font-size:19px}.stat b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -404,6 +443,7 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
         <div class="info"><div class="t" id="nowTitle">—</div>
           <div class="a" id="nowArtist">—</div>
           <div class="progress"><i id="nowBar" style="width:0%"></i></div></div>
+        <button class="votebtn" id="nowLetra" type="button">Letra</button>
         <button class="votebtn" id="nowToggle" type="button">⏯</button>
       </div>
       <div class="apps">
@@ -427,9 +467,13 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
           <span class="ic" style="background:linear-gradient(135deg,#059669,#22d3ee)">✥</span>
           <b>Controle remoto</b><span>Setas, OK, voltar e volume da TV pelo celular.</span>
           <span class="tag">novo</span></button>
-        <button class="app" data-go="violet" type="button">
-          <span class="ic" style="background:linear-gradient(135deg,#6d28d9,#ec4899)">V</span>
-          <b>Violet.Play</b><span>Novidades do Game Pass e o que vem por aí.</span>
+        <button class="app" data-go="letra" type="button">
+          <span class="ic" style="background:linear-gradient(135deg,#be185d,#f59e0b)">♪</span>
+          <b>Letra no celular</b><span>Acompanha a música da TV, linha por linha.</span>
+          <span class="tag">novo</span></button>
+        <button class="app" data-go="biblioteca" type="button">
+          <span class="ic" style="background:linear-gradient(135deg,#065f46,#a3e635)">▦</span>
+          <b>Biblioteca</b><span>Playlists compartilhadas entre todos os perfis.</span>
           <span class="tag">novo</span></button>
         <button class="app" data-go="avisos" type="button">
           <span class="ic" style="background:linear-gradient(135deg,#b45309,#f59e0b)">♪</span>
@@ -438,6 +482,10 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
         <button class="app" data-go="history" type="button">
           <span class="ic" style="background:linear-gradient(135deg,#0e7490,#65a30d)">↺</span>
           <b>Histórico</b><span>Tudo que tu ouviu e pediu, num lugar só.</span>
+          <span class="tag">novo</span></button>
+        <button class="app" data-go="history" type="button">
+          <span class="ic" style="background:linear-gradient(135deg,#b45309,#ec4899)">★</span>
+          <b>Resumo da semana</b><span>Teu top de cada perfil, do histórico sincronizado.</span>
           <span class="tag">novo</span></button>
       </div>
       <div class="card"><h2>Plataformas</h2>
@@ -513,7 +561,16 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
             <button class="chip" data-q="pop" type="button">pop</button>
             <button class="chip" data-q="mundo torajo" type="button">mundo torajo</button>
           </div>
+          <button class="micbtn" id="btnVoice" type="button">🎤 Pedir por voz</button>
+          <p class="msg" id="voiceMsg"></p>
           <div id="results"></div>
+        </div>
+        <div class="card" id="duelCard">
+          <h2>⚔️ Duelo da próxima</h2>
+          <p class="sub">Duas músicas da fila duelam — quem receber mais votos
+            vira a próxima a tocar na TV. Um voto por celular, por duelo.</p>
+          <div id="duelBox"><p class="sub" style="margin-top:12px">Pede pelo menos
+            2 músicas pra começar o duelo.</p></div>
         </div>
         <div class="card"><h2>Fila da festa</h2>
           <p class="sub" id="queueSub">O que já foi pedido, na ordem.</p>
@@ -591,7 +648,27 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
           <button data-remote="mute" type="button">Mudo</button>
           <button data-remote="party" type="button">🎉 Abrir festa</button>
         </div>
+        <button class="micbtn" id="btnVoiceRemote" type="button">🎤 Comando por voz</button>
+        <p class="msg" id="voiceRemoteMsg"></p>
         <p class="msg" id="remoteMsg"></p>
+      </div>
+      <div class="card">
+        <h2>Acordar / abrir app na TV</h2>
+        <p class="sub" id="tvPresence">Conferindo se a TV respondeu…</p>
+        <div class="wakebtns">
+          <button type="button" data-wake="party">🎉 Abrir festa</button>
+          <button type="button" data-wake="home">⌂ Início do Levyra</button>
+          <button type="button" data-wake="open-levyra">▶ Abrir Levyra</button>
+          <button type="button" data-wake="open-violet">🎮 Abrir Violet.Play</button>
+        </div>
+        <p class="sub" style="margin-top:14px">Sendo honesto: pelo celular eu
+          <b>não consigo ligar uma TV desligada</b> — navegador não acorda TV.
+          Se o Levyra já está aberto e logado na tua conta, o comando chega
+          pelo documento remoto em segundos (festa e início já valem hoje;
+          abrir Levyra/Violet.Play precisa da próxima atualização da TV).
+          TV desligada ou fora do Levyra: liga no controle, abre o app e
+          manda o comando de novo.</p>
+        <p class="msg" id="wakeMsg"></p>
       </div>
     </div>
 
@@ -620,7 +697,49 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
     <div class="page hidden" id="page-history">
       <h1>Histórico <span class="grad">unificado</span></h1>
       <p class="sub">Ouvidas na TV (sincronizadas) + pedidos da festa neste celular.</p>
+      <div class="card"><h2>★ Resumo da semana</h2>
+        <div class="profchips" id="resumoChips"></div>
+        <div id="resumoBox"><p class="sub" style="margin-top:12px">Carregando…</p></div>
+        <p class="sub" style="margin-top:12px;font-size:12.5px">A TV guarda as
+          últimas músicas de cada perfil sem a data de cada ouvida, então o
+          resumo usa esse histórico sincronizado + os pedidos da festa e as
+          músicas que este celular viu tocar nos últimos 7 dias.</p></div>
       <div class="card"><div id="unifiedHistory"><p class="sub">Carregando…</p></div></div>
+    </div>
+
+    <div class="page hidden" id="page-letra">
+      <h1>Letra no <span class="grad">celular</span></h1>
+      <p class="sub">Acompanha o que tá tocando na TV, linha por linha —
+        a TV publica a música e a posição na tua conta Dimension.</p>
+      <div class="card">
+        <h2 id="letraTitle">Nada tocando agora</h2>
+        <p class="sub" id="letraArtist">Abre o Levyra na TV logado na mesma
+          conta e toca uma música.</p>
+        <div class="progress" style="margin-top:14px"><i id="letraBar" style="width:0%"></i></div>
+        <div class="rowwrap">
+          <button class="minibtn" id="letraBack" type="button">−2s ajuste</button>
+          <button class="minibtn" id="letraToggle" type="button">⏯ Pausar/tocar</button>
+          <button class="minibtn" id="letraFwd" type="button">+2s ajuste</button>
+        </div>
+        <p class="msg" id="letraMsg"></p>
+        <div class="lyrics" id="letraBox"></div>
+      </div>
+    </div>
+
+    <div class="page hidden" id="page-biblioteca">
+      <h1>Biblioteca <span class="grad">compartilhada</span></h1>
+      <p class="sub">Playlists da conta inteira: todos os perfis veem e
+        mexem, sincronizado pelo mesmo documento da conta Dimension.
+        Favoritos e histórico de cada perfil aparecem embaixo.</p>
+      <div class="card">
+        <h2>Nova playlist compartilhada</h2>
+        <input class="field" id="plName" maxlength="40" placeholder="Nome da playlist (ex.: Churrasco)">
+        <button class="btn" id="btnNewPlaylist" type="button">Criar playlist</button>
+        <p class="msg" id="plMsg"></p>
+      </div>
+      <div id="sharedPlaylists"><div class="card"><p class="sub">Carregando…</p></div></div>
+      <div class="card"><h2>Biblioteca de cada perfil</h2>
+        <div id="profileLibraries"><p class="sub">Carregando…</p></div></div>
     </div>
 
     <div class="page hidden" id="page-account">
@@ -753,7 +872,10 @@ function go(page) {
   if (page === "profiles") loadProfiles();
   if (page === "violet") loadViolet();
   if (page === "avisos") renderAvisos();
-  if (page === "history") loadUnifiedHistory();
+  if (page === "history") { loadUnifiedHistory(); loadResumo(); }
+  if (page === "letra") startLetra(); else stopLetra();
+  if (page === "biblioteca") loadBiblioteca();
+  if (page === "remote") { pollNowPlaying(); renderPresence(); }
   if (page === "home" || page === "remote") pollNowPlaying();
   if (page === "tv") loadDevices();
   if (page === "party") { renderHistory(); if (room && partyIn) startQueuePoll(); }
@@ -954,7 +1076,8 @@ async function pullQueue() {
       .sort((a, b) => (b.votes - a.votes) || (a.seq - b.seq));
     const grew = items.length > queueSongs.length && queueSongs.length > 0;
     queueSongs = items; queueSeq = d.seq || queueSeq;
-    renderQueue();
+    duelState = parseDuel(all);
+    renderQueue(); renderDuel();
     $("#liveText").textContent = "ao vivo · fila atualizada agora";
     if (grew) { toast("Nova música na fila 🎶");
       if (window.__aviso) window.__aviso("Nova música na fila da festa",
@@ -975,10 +1098,10 @@ function enterRoom(code) {
   $("#partyBox").classList.remove("hidden");
   $("#roomCard").classList.add("hidden");
   $("#liveBadge").classList.remove("hidden");
-  renderQueue(); startQueuePoll();
+  duelState = null; renderQueue(); renderDuel(); startQueuePoll();
 }
 function leaveRoom(why) {
-  partyIn = false; stopQueuePoll(); queueSongs = [];
+  partyIn = false; stopQueuePoll(); queueSongs = []; duelState = null;
   $("#partyBox").classList.add("hidden");
   $("#roomCard").classList.remove("hidden");
   $("#liveBadge").classList.add("hidden");
@@ -1029,7 +1152,7 @@ $("#cmdToggle").addEventListener("click", () => partyCmd("toggle"));
 $("#cmdNext").addEventListener("click", () => partyCmd("next"));
 let songs = [];
 async function searchParty(q) {
-  q = (q || $("#q").value).trim(); if (!q) return;
+  q = (q || $("#q").value).trim(); if (!q) return [];
   $("#q").value = q;
   const box = $("#results");
   box.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
@@ -1040,7 +1163,7 @@ async function searchParty(q) {
     songs = (d.songs || []).slice(0, 12);
     if (!songs.length) {
       box.innerHTML = '<p class="sub" style="margin-top:14px">Não achei nada com esse nome. ' +
-        'Tenta o artista ou um pedaço do refrão.</p>'; return; }
+        'Tenta o artista ou um pedaço do refrão.</p>'; return []; }
     const inQueue = new Set(queueSongs.map((it) => it.song && it.song.id));
     box.innerHTML = songs.map((sg, i) =>
       `<div class="song"><img src="${esc(sg.thumb)}" alt="" loading="lazy"
@@ -1068,8 +1191,10 @@ async function searchParty(q) {
         } catch (e) { b.disabled = false; b.textContent = "Pedir";
           toast("Não entrou na fila", true); }
       }));
+    return songs;
   } catch (e) {
     box.innerHTML = '<p class="sub" style="margin-top:14px">A busca não respondeu. Tenta de novo.</p>';
+    return [];
   } finally { $("#btnSearch").disabled = false; }
 }
 $("#btnSearch").addEventListener("click", () => searchParty());
@@ -1148,19 +1273,22 @@ $("#btnClearAvisos").addEventListener("click", () => {
 });
 /* controle remoto + agora tocando */
 let remoteSeqLocal = +(localStorage.getItem("dimensaoRemoteSeq") || Date.now());
-async function sendRemote(cmd) {
+async function sendRemote(cmd, extra) {
   const msg = $("#remoteMsg");
   try {
     remoteSeqLocal = Math.max(Date.now(), remoteSeqLocal + 1);
     localStorage.setItem("dimensaoRemoteSeq", String(remoteSeqLocal));
-    await dimDocPut("remote", { seq: remoteSeqLocal, cmd, at: Date.now() });
+    await dimDocPut("remote", { seq: remoteSeqLocal, cmd, at: Date.now(),
+      from: "dimensao", ...(extra || {}) });
     if (navigator.vibrate) navigator.vibrate(12);
     if (msg) { msg.className = "msg ok";
       msg.textContent = "Comando enviado pra TV: " + cmd; }
+    return true;
   } catch (e) {
     if (msg) { msg.className = "msg err";
       msg.textContent = "Não deu: " + e.message; }
     toast("Não consegui falar com a TV", true);
+    return false;
   }
 }
 document.querySelectorAll("[data-remote]").forEach((b) =>
@@ -1171,6 +1299,9 @@ async function pollNowPlaying() {
   if (!session) return;
   try {
     const d = await dimDocGet("nowplaying");
+    lastNow = d && d.title ? d : (d && d.at ? { ...d, title: null } : lastNow);
+    if (d && d.title) logPlay(d);
+    renderPresence();
     const card = $("#nowCard");
     if (!d || !d.title || Date.now() - (d.at || 0) > 5 * 60 * 1000) {
       card.classList.add("hidden"); return;
@@ -1521,6 +1652,713 @@ async function loadUnifiedHistory() {
     : '<p class="sub">Nada ainda. Toca algo na TV ou pede numa festa.</p>';
 }
 
+
+/* ---------- ideias 2-10: duelo, letra, acordar TV, voz, resumo,
+   biblioteca compartilhada ---------- */
+function voterId() {
+  let v = localStorage.getItem("dimensaoVoter");
+  if (!v) { v = "v" + Math.random().toString(36).slice(2, 12);
+    localStorage.setItem("dimensaoVoter", v); }
+  return v;
+}
+
+/* ----- duelo da festa: duas musicas, voto decide a proxima -----
+   A ponte grava o duelo e os votos na sala. Cada voto do duelo
+   tambem vira um voto comum (♥) na ponte, entao a TV de hoje ja
+   sobe a vencedora pra proxima posicao sem precisar atualizar. */
+let duelState = null; /* {seq, a, b, votesA, votesB, by} */
+function duelCounts(items, duel) {
+  let a = 0, b = 0;
+  for (const it of items || []) {
+    if (!it || it.type !== "duel-vote" || !duel || it.round !== duel.seq)
+      continue;
+    if (it.target === duel.a) a++;
+    else if (it.target === duel.b) b++;
+  }
+  return { a, b };
+}
+function parseDuel(items) {
+  const duels = (items || []).filter((it) => it && it.type === "duel" &&
+    it.a && it.b && it.a !== it.b);
+  if (!duels.length) return null;
+  const d = duels[duels.length - 1];
+  const c = duelCounts(items, d);
+  return { seq: d.seq, a: d.a, b: d.b, votesA: c.a, votesB: c.b,
+    by: d.by || null };
+}
+function myDuelVote(round) {
+  try { return JSON.parse(localStorage.getItem(
+    "dimensaoDuelVote:" + room + ":" + round) || "0") || 0; }
+  catch (e) { return 0; }
+}
+function duelCandidates() {
+  return queueSongs.filter((it) =>
+    !lastNow || !lastNow.id || !it.song || it.song.id !== lastNow.id);
+}
+function renderDuel() {
+  const box = $("#duelBox"); if (!box) return;
+  const songOf = (seq) => queueSongs.find((it) => it.seq === seq);
+  if (!duelState || !songOf(duelState.a) || !songOf(duelState.b)) {
+    box.innerHTML = duelCandidates().length >= 2
+      ? '<p class="sub" style="margin-top:12px">As duas primeiras da fila ' +
+        'duelam. Quem ganhar vira a próxima da TV.</p>' +
+        '<button class="btn" id="btnStartDuel" type="button">⚔️ Começar duelo</button>'
+      : '<p class="sub" style="margin-top:12px">Pede pelo menos 2 músicas ' +
+        'pra começar o duelo.</p>';
+    const b = $("#btnStartDuel");
+    if (b) b.addEventListener("click", startDuel);
+    return;
+  }
+  const A = songOf(duelState.a), B = songOf(duelState.b);
+  const total = duelState.votesA + duelState.votesB;
+  const pctA = total ? Math.round((duelState.votesA / total) * 100) : 50;
+  const mine = myDuelVote(duelState.seq);
+  const side = (it, votes, lead) => {
+    const sg = it.song || {};
+    return `<button type="button" class="side ${lead ? "leading" : ""} ` +
+      `${mine === it.seq ? "mine" : ""}" data-duel="${it.seq}" ` +
+      `${mine ? "disabled" : ""}>
+      <img src="${esc(sg.thumb)}" alt="" loading="lazy"
+        onerror="this.style.visibility='hidden'">
+      <b>${esc(sg.title)}</b><span>${esc(sg.artist)}</span>
+      <div class="votes">${votes} voto${votes === 1 ? "" : "s"}</div>
+      <span>${mine === it.seq ? "teu voto ✓" : lead && total ? "ganhando 👑" :
+        "toca pra votar"}</span></button>`;
+  };
+  box.innerHTML =
+    (duelState.by && duelState.by.name
+      ? `<p class="sub" style="margin-top:10px">Duelo aberto por ${esc(duelState.by.name)}</p>` : "") +
+    `<div class="duel">${side(A, duelState.votesA, duelState.votesA > duelState.votesB)}
+      <span class="vs">VS</span>
+      ${side(B, duelState.votesB, duelState.votesB > duelState.votesA)}</div>
+     <div class="duelbar"><i style="width:${pctA}%"></i></div>
+     <p class="sub" style="margin-top:10px">${total
+       ? "Quem tá ganhando já sobe pra próxima na TV. " : ""}${mine
+       ? "Tu já votou neste duelo." : "Toca numa música pra votar."}</p>
+     <button class="linkbtn" id="btnNewDuel" type="button">Encerrar e abrir novo duelo</button>`;
+  box.querySelectorAll("[data-duel]").forEach((el) =>
+    el.addEventListener("click", () => voteDuel(+el.dataset.duel)));
+  $("#btnNewDuel").addEventListener("click", startDuel);
+}
+async function startDuel() {
+  const cand = duelCandidates();
+  if (!room || !partyIn || cand.length < 2)
+    return toast("Precisa de 2 músicas na fila (fora a que tá tocando) pra duelar.", true);
+  try {
+    const r = await fetch(BRIDGE + "/party/duel", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: room, a: cand[0].seq,
+        b: cand[1].seq,
+        by: (window.__partyBy && window.__partyBy()) || undefined }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "ponte " + r.status);
+    toast("Duelo aberto ⚔️ Vota aí!");
+    pullQueue();
+  } catch (e) {
+    toast("Duelo não abriu — a ponte nova precisa ser publicada.", true);
+  }
+}
+async function voteDuel(target) {
+  if (!duelState || myDuelVote(duelState.seq)) return;
+  try {
+    const r = await fetch(BRIDGE + "/party/duel-vote", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ code: room, target, round: duelState.seq,
+        voter: voterId() }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "ponte " + r.status);
+    localStorage.setItem("dimensaoDuelVote:" + room + ":" + duelState.seq,
+      String(target));
+    if (navigator.vibrate) navigator.vibrate(15);
+    toast("Voto no duelo registrado ⚔️");
+    pullQueue();
+  } catch (e) {
+    toast("Voto não entrou — a ponte nova precisa ser publicada.", true);
+  }
+}
+
+/* ----- letra no celular acompanhando a TV -----
+   nowplaying (documento da conta, TV publica a cada ~10s) +
+   /lyrics da ponte (LRCLIB). Posicao extrapolada entre publicacoes;
+   ajuste manual de +-2s porque a sincronia e aproximada. */
+let lastNow = null, letraKey = "", letraLines = [], letraPlain = "",
+  letraOffset = +(localStorage.getItem("dimensaoLetraOffset") || 0),
+  letraTimer = null, letraIdx = -1;
+function parseLrc(text) {
+  const out = [];
+  for (const raw of String(text || "").split(/\r?\n/)) {
+    const stamps = [...raw.matchAll(/\[(\d+):(\d+(?:[.,]\d+)?)\]/g)];
+    if (!stamps.length) continue;
+    const line = raw.replace(/\[[^\]]*\]/g, "").trim();
+    for (const m of stamps)
+      out.push({ t: (+m[1]) * 60 + parseFloat(String(m[2]).replace(",", ".")),
+        line });
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+function nowPosition() {
+  if (!lastNow) return 0;
+  const extra = lastNow.playing && lastNow.at
+    ? (Date.now() - lastNow.at) / 1000 : 0;
+  return Math.max(0, (lastNow.position || 0) + extra);
+}
+async function loadLetra() {
+  await pollNowPlaying();
+  if (!lastNow || !lastNow.title) {
+    $("#letraTitle").textContent = "Nada tocando agora";
+    $("#letraArtist").textContent =
+      "Abre o Levyra na TV logado na mesma conta e toca uma música.";
+    $("#letraBox").innerHTML = ""; letraKey = ""; return;
+  }
+  $("#letraTitle").textContent =
+    (lastNow.playing ? "▶ " : "⏸ ") + lastNow.title;
+  $("#letraArtist").textContent = lastNow.artist +
+    (lastNow.profile ? " · perfil " + lastNow.profile : "");
+  const key = lastNow.id || (lastNow.title + "|" + lastNow.artist);
+  if (key !== letraKey) {
+    letraKey = key; letraLines = []; letraPlain = ""; letraIdx = -1;
+    $("#letraBox").innerHTML =
+      '<p class="plain">Procurando a letra…</p>';
+    try {
+      const r = await fetch(BRIDGE + "/lyrics?title=" +
+        encodeURIComponent(lastNow.title) + "&artist=" +
+        encodeURIComponent(lastNow.artist || ""));
+      const d = await r.json();
+      if (key !== letraKey) return; /* trocou de musica no meio */
+      letraLines = parseLrc(d.synced);
+      letraPlain = d.plain || "";
+      $("#letraMsg").className = "msg";
+      $("#letraMsg").textContent = letraLines.length
+        ? "Letra sincronizada (LRCLIB). Se atrasar/adiantar, usa o ajuste."
+        : letraPlain ? "Achei a letra sem sincronia — acompanha na mão."
+        : "Não achei letra pra essa música no LRCLIB.";
+      $("#letraBox").innerHTML = letraLines.length
+        ? letraLines.map((l, i) =>
+            `<p data-line="${i}">${esc(l.line || "♪")}</p>`).join("")
+        : letraPlain ? `<p class="plain">${esc(letraPlain)}</p>` : "";
+    } catch (e) {
+      $("#letraMsg").className = "msg err";
+      $("#letraMsg").textContent = "A ponte não respondeu pra buscar a letra.";
+      $("#letraBox").innerHTML = "";
+    }
+  }
+  tickLetra();
+}
+function tickLetra() {
+  if (!lastNow) return;
+  const pos = nowPosition() + letraOffset;
+  $("#letraBar").style.width = lastNow.duration
+    ? Math.min(100, (pos / lastNow.duration) * 100) + "%" : "0%";
+  if (!letraLines.length) return;
+  let idx = -1;
+  for (let i = 0; i < letraLines.length; i++)
+    if (letraLines[i].t <= pos) idx = i; else break;
+  if (idx === letraIdx) return;
+  letraIdx = idx;
+  document.querySelectorAll("#letraBox p[data-line]").forEach((el) =>
+    el.classList.toggle("on", +el.dataset.line === idx));
+  const on = document.querySelector("#letraBox p.on");
+  const box = $("#letraBox");
+  if (on && box) box.scrollTo({
+    top: on.offsetTop - box.clientHeight / 2, behavior: "smooth" });
+}
+function startLetra() {
+  stopLetra(); loadLetra();
+  letraTimer = setInterval(loadLetra, 4000);
+  letraTimer.tick = setInterval(tickLetra, 500);
+}
+function stopLetra() {
+  if (letraTimer) { clearInterval(letraTimer);
+    if (letraTimer.tick) clearInterval(letraTimer.tick); }
+  letraTimer = null;
+}
+$("#letraBack").addEventListener("click", () => {
+  letraOffset -= 2;
+  localStorage.setItem("dimensaoLetraOffset", String(letraOffset));
+  letraIdx = -1; tickLetra(); toast("Ajuste da letra: " + letraOffset + "s");
+});
+$("#letraFwd").addEventListener("click", () => {
+  letraOffset += 2;
+  localStorage.setItem("dimensaoLetraOffset", String(letraOffset));
+  letraIdx = -1; tickLetra(); toast("Ajuste da letra: " + letraOffset + "s");
+});
+$("#letraToggle").addEventListener("click", () => sendRemote("playpause"));
+$("#nowLetra").addEventListener("click", () => go("letra"));
+
+/* ----- acordar / abrir app na TV (honesto) -----
+   Celular nao liga TV desligada. O que da: mandar o comando pelo
+   documento "remote" da conta; se o Levyra estiver aberto e logado,
+   ele executa em segundos. Presenca = frescor do nowplaying. */
+function renderPresence() {
+  const el = $("#tvPresence"); if (!el) return;
+  if (lastNow && lastNow.at && Date.now() - lastNow.at < 90000) {
+    const s = Math.max(1, Math.round((Date.now() - lastNow.at) / 1000));
+    el.textContent = "🟢 A TV respondeu há " + s + "s" +
+      (lastNow.title ? " (tocando: " + lastNow.title + ")" : "") +
+      " — comando chega na hora.";
+  } else {
+    el.textContent = "⚪ Sem sinal recente da TV. Se ela tá desligada ou " +
+      "fora do Levyra, o comando fica esperando e vence em 1 minuto — " +
+      "liga a TV, abre o Levyra logado e manda de novo.";
+  }
+}
+document.querySelectorAll("[data-wake]").forEach((b) =>
+  b.addEventListener("click", async () => {
+    const cmd = b.dataset.wake;
+    const msg = $("#wakeMsg"); msg.className = "msg";
+    msg.textContent = "Mandando pra TV…";
+    const ok = await sendRemote(cmd,
+      cmd.startsWith("open-") ? { app: cmd.slice(5) } : null);
+    msg.className = "msg " + (ok ? "ok" : "err");
+    msg.textContent = !ok ? "Não deu pra mandar — confere teu login."
+      : cmd === "party" ? "Comando enviado: abrir a festa (vale com o Levyra aberto na TV)."
+      : cmd === "home" ? "Comando enviado: início do Levyra."
+      : "Comando enviado. Abrir app direto precisa da próxima atualização " +
+        "da TV; com o Levyra já aberto, festa/início já funcionam.";
+    renderPresence();
+  }));
+
+/* ----- pedido/comando por voz (Web Speech, pt-BR) ----- */
+function voiceSupported() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+function startVoice(btn, msgEl, onText) {
+  if (!voiceSupported()) {
+    msgEl.className = "msg err";
+    msgEl.textContent = "Este navegador não ouve voz aqui (no Chrome " +
+      "funciona). Sem problema: digita que funciona igual 👇";
+    const q = $("#q"); if (q) q.focus();
+    return;
+  }
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new Rec();
+  rec.lang = "pt-BR"; rec.interimResults = true; rec.maxAlternatives = 1;
+  btn.classList.add("listening"); btn.textContent = "🎤 Ouvindo… fala aí";
+  msgEl.className = "msg"; msgEl.textContent = "Ouvindo em português…";
+  let done = false;
+  rec.onresult = (e) => {
+    let interim = "", final = "";
+    for (const r of e.results)
+      if (r.isFinal) final += r[0].transcript; else interim += r[0].transcript;
+    msgEl.textContent = "“" + (final || interim) + "”";
+    if (final && !done) { done = true; try { rec.stop(); } catch (err) {}
+      onText(final.trim()); }
+  };
+  rec.onerror = (e) => {
+    msgEl.className = "msg err";
+    msgEl.textContent = e.error === "not-allowed"
+      ? "Permissão do microfone negada. Libera o microfone pro Dimensão " +
+        "ou digita o pedido."
+      : e.error === "no-speech" ? "Não ouvi nada — tenta de novo ou digita."
+      : "A voz falhou (" + e.error + "). Digita que funciona igual.";
+  };
+  rec.onend = () => {
+    btn.classList.remove("listening");
+    btn.textContent = btn.dataset.label || "🎤 Pedir por voz";
+  };
+  try { rec.start(); } catch (e) { rec.onend(); }
+}
+function voiceCommand(text) {
+  const t = text.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").trim();
+  if (/^(pede|pedir|busca|buscar|coloca|quero)\b/.test(t)) return null;
+  if (/^toca\s+\S/.test(t)) return null;
+  if (/^(pausa|pausar|para|parar|toca|tocar|continua|play|pause)$/.test(t))
+    return "toggle";
+  if (/proxima|pula|passa|seguinte/.test(t)) return "next";
+  if (/anterior|volta|voltar/.test(t)) return "prev";
+  if (/volume (mais|alto)|aumenta/.test(t)) return "volup";
+  if (/volume (menos|baixo)|diminui|abaixa/.test(t)) return "voldown";
+  if (/festa/.test(t)) return "party";
+  return null;
+}
+$("#btnVoice").dataset.label = "🎤 Pedir por voz";
+$("#btnVoice").addEventListener("click", () =>
+  startVoice($("#btnVoice"), $("#voiceMsg"), async (text) => {
+    const cmd = voiceCommand(text);
+    if (cmd && room && partyIn) {
+      if (cmd === "volup" || cmd === "voldown" || cmd === "party")
+        sendRemote(cmd);
+      else partyCmd(cmd);
+      $("#voiceMsg").textContent = "Comando de voz: " + text + " ✓";
+      return;
+    }
+    const m = text.match(/^(?:pede|pedir|toca|tocar|busca|buscar|coloca|quero ouvir|quero)\s+(.+)$/i);
+    const q = (m ? m[1] : text).trim();
+    $("#q").value = q;
+    const found = await searchParty(q);
+    if (m && found && found.length && room && partyIn) {
+      /* "pede X" = pede a primeira da busca direto na fila */
+      const sg = found[0];
+      try {
+        const r = await fetch(BRIDGE + "/party/push", { method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: room, song: sg,
+            by: (window.__partyBy && window.__partyBy()) || undefined }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok) { markMine(d.seq); addHistory(sg);
+          $("#voiceMsg").textContent =
+            "🎤 Pedido por voz na fila: " + sg.title + " — " + sg.artist;
+          toast("Entrou na fila: " + sg.title); pullQueue(); return; }
+        throw new Error(d.error || "ponte " + r.status);
+      } catch (e) {
+        $("#voiceMsg").className = "msg err";
+        $("#voiceMsg").textContent =
+          "Achei a música, mas não entrou na fila. Toca em Pedir aqui embaixo.";
+      }
+    } else {
+      $("#voiceMsg").textContent =
+        "Busquei “" + q + "” — toca em Pedir na que tu quer.";
+    }
+  }));
+$("#btnVoiceRemote").dataset.label = "🎤 Comando por voz";
+$("#btnVoiceRemote").addEventListener("click", () =>
+  startVoice($("#btnVoiceRemote"), $("#voiceRemoteMsg"), (text) => {
+    const cmd = voiceCommand(text);
+    if (!cmd) {
+      $("#voiceRemoteMsg").className = "msg err";
+      $("#voiceRemoteMsg").textContent = "Não entendi “" + text +
+        "”. Tenta: pausa, próxima, anterior, volume mais, abrir festa.";
+      return;
+    }
+    sendRemote(cmd === "toggle" ? "playpause" : cmd);
+    $("#voiceRemoteMsg").textContent = "Comando de voz: " + text + " ✓";
+  }));
+
+/* ----- resumo da semana por perfil -----
+   Historico sincronizado da TV nao tem data; juntamos pedidos da
+   festa (7 dias, neste celular) e o registro do que este celular
+   viu tocar (nowplaying) pra semana ficar de verdade com o tempo. */
+function playLog() {
+  try { return JSON.parse(localStorage.getItem("dimensaoPlayLog")) || []; }
+  catch (e) { return []; }
+}
+function logPlay(d) {
+  if (!d || !d.id) return;
+  const log = playLog();
+  if (log.length && log[0].id === d.id &&
+      Date.now() - log[0].at < 10 * 60 * 1000) return;
+  log.unshift({ id: d.id, title: d.title, artist: d.artist,
+    thumb: d.thumb || "", profile: d.profile || "", at: Date.now() });
+  localStorage.setItem("dimensaoPlayLog", JSON.stringify(log.slice(0, 200)));
+}
+function topOf(list, key) {
+  const count = {};
+  for (const x of list) {
+    const k = key(x); if (!k) continue;
+    count[k] = (count[k] || 0) + 1;
+  }
+  return Object.entries(count).sort((a, b) => b[1] - a[1]);
+}
+function weeklySummary(hist, favs, likedCount, partyWeek, seenWeek) {
+  const artists = topOf(hist, (x) => x.artist);
+  const songs = topOf(hist, (x) => x.title);
+  return {
+    ouvidas: hist.length,
+    favoritos: favs.length,
+    curtidas: likedCount,
+    pedidosSemana: partyWeek.length,
+    vistasSemana: seenWeek.length,
+    topArtista: artists.length ? artists[0] : null,
+    topMusicas: songs.slice(0, 3),
+    topArtistas: artists.slice(0, 3),
+  };
+}
+function parseDocList(data, key) {
+  if (!data || data[key] == null) return [];
+  try {
+    const v = typeof data[key] === "string"
+      ? JSON.parse(data[key]) : data[key];
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+let resumoProfileId = "";
+async function loadResumo() {
+  const chips = $("#resumoChips"), box = $("#resumoBox");
+  if (!chips || !box) return;
+  try {
+    await loadProfilesDoc();
+    const list = profilesDoc.profiles || [];
+    if (!list.length) {
+      chips.innerHTML = "";
+      box.innerHTML = '<p class="sub" style="margin-top:12px">Cria um ' +
+        'perfil e ouve algo na TV pra ter resumo.</p>';
+      return;
+    }
+    if (!list.some((p) => p.id === resumoProfileId))
+      resumoProfileId = myProfileId() &&
+        list.some((p) => p.id === myProfileId())
+        ? myProfileId() : list[0].id;
+    chips.innerHTML = list.map((pr) =>
+      `<button type="button" class="profchip ${pr.id === resumoProfileId ? "on" : ""}"
+        data-resumo="${esc(pr.id)}">${esc(pr.name || "Perfil")}</button>`).join("");
+    chips.querySelectorAll("[data-resumo]").forEach((b) =>
+      b.addEventListener("click", () => {
+        resumoProfileId = b.dataset.resumo; loadResumo(); }));
+    const pr = list.find((p) => p.id === resumoProfileId);
+    const data = await dimDocGet("profile:" + pr.id);
+    const hist = parseDocList(data, "levyraHistory");
+    const favs = parseDocList(data, "levyraFavorites");
+    const liked = parseDocList(data, "levyraLikedIds");
+    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const partyWeek = historyList().filter((x) => x.at >= weekAgo);
+    const seenWeek = playLog().filter((x) => x.at >= weekAgo &&
+      (!x.profile || x.profile === pr.name));
+    const r = weeklySummary(hist, favs, liked.length, partyWeek, seenWeek);
+    const listHtml = (title, pairs) => pairs.length
+      ? `<p class="sub" style="margin-top:14px"><b>${title}</b></p>` +
+        pairs.map(([name, n], i) =>
+          `<div class="hist-item"><span class="avatarmini"
+            style="background:${esc(pr.color || "#7c3aed")}">${i + 1}</span>
+            <div class="info"><div class="t">${esc(name)}</div>
+            <div class="a">${n} vez${n === 1 ? "" : "es"} no histórico</div>
+            </div></div>`).join("")
+      : "";
+    box.innerHTML =
+      `<div class="statgrid">
+        <div class="stat"><b>${r.ouvidas}</b><span>no histórico da TV</span></div>
+        <div class="stat"><b>${r.vistasSemana}</b><span>vistas tocar (7 dias)</span></div>
+        <div class="stat"><b>${r.pedidosSemana}</b><span>pedidos na festa (7 dias)</span></div>
+        <div class="stat"><b>${r.favoritos}</b><span>favoritos</span></div>
+        <div class="stat"><b>${r.curtidas}</b><span>curtidas</span></div>
+        <div class="stat"><b>${r.topArtista ? esc(r.topArtista[0]) : "—"}</b>
+          <span>artista mais ouvido</span></div>
+      </div>` +
+      listHtml("Top músicas de " + (pr.name || "perfil"), r.topMusicas) +
+      listHtml("Top artistas", r.topArtistas) +
+      (!r.ouvidas && !r.vistasSemana
+        ? '<p class="sub" style="margin-top:12px">Nada ouvido ainda neste ' +
+          'perfil — toca algo na TV que o resumo nasce.</p>' : "");
+  } catch (e) {
+    box.innerHTML = '<p class="sub" style="margin-top:12px">Não consegui ' +
+      'carregar o resumo agora.</p>';
+  }
+}
+
+/* ----- biblioteca/playlists compartilhadas entre perfis -----
+   Documento "shared-library" da conta (nao e de um perfil so):
+   todos os perfis veem/mexem. Leitura-escrita com releitura antes
+   de salvar pra nao apagar mexida de outro aparelho. */
+let sharedDoc = { playlists: [] };
+async function loadSharedDoc() {
+  const d = await dimDocGet("shared-library");
+  sharedDoc = d && Array.isArray(d.playlists) ? d : { playlists: [] };
+  return sharedDoc;
+}
+async function mutateShared(fn) {
+  await loadSharedDoc();
+  fn(sharedDoc);
+  sharedDoc.updatedAt = Date.now();
+  await dimDocPut("shared-library", sharedDoc);
+  renderShared();
+}
+function cleanSong(sg) {
+  return { id: sg.id, title: sg.title || "", artist: sg.artist || "",
+    thumb: sg.thumb || "", duration: sg.duration || "" };
+}
+function renderShared() {
+  const box = $("#sharedPlaylists"); if (!box) return;
+  if (!sharedDoc.playlists.length) {
+    box.innerHTML = '<div class="card"><p class="sub">Nenhuma playlist ' +
+      'compartilhada ainda. Cria a primeira aqui em cima — ela vale pra ' +
+      'todos os perfis.</p></div>';
+    return;
+  }
+  box.innerHTML = sharedDoc.playlists.map((pl) => `
+    <div class="plist">
+      <h3>▦ ${esc(pl.name)}</h3>
+      <p class="sub">${(pl.songs || []).length} música(s)${pl.byName
+        ? " · criada por " + esc(pl.byName) : ""} · todos os perfis veem</p>
+      ${(pl.songs || []).map((sg, i) => `
+        <div class="hist-item"><img src="${esc(sg.thumb)}" alt="" loading="lazy"
+            onerror="this.style.visibility='hidden'">
+          <div class="info"><div class="t">${esc(sg.title)}</div>
+          <div class="a">${esc(sg.artist)}${sg.duration ? " · " + esc(sg.duration) : ""}</div></div>
+          ${room && partyIn
+            ? `<button type="button" class="minibtn" data-pl-party="${esc(pl.id)}:${i}">Pedir na festa</button>`
+            : ""}
+          <button type="button" class="minibtn" data-pl-del="${esc(pl.id)}:${i}">Tirar</button>
+        </div>`).join("")}
+      <div class="searchbar" style="margin-top:12px">
+        <input class="field" id="plq-${esc(pl.id)}" placeholder="Buscar música pra adicionar">
+        <button type="button" data-pl-search="${esc(pl.id)}">Buscar</button>
+      </div>
+      <div id="plres-${esc(pl.id)}"></div>
+      <div class="rowwrap">
+        <button type="button" class="minibtn" data-pl-rename="${esc(pl.id)}">Renomear</button>
+        <button type="button" class="minibtn" data-pl-kill="${esc(pl.id)}">Apagar playlist</button>
+      </div>
+    </div>`).join("");
+  box.querySelectorAll("[data-pl-del]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const [id, i] = b.dataset.plDel.split(":");
+      try { await mutateShared((d) => {
+        const pl = d.playlists.find((x) => x.id === id);
+        if (pl) pl.songs.splice(+i, 1);
+      }); toast("Música tirada da playlist."); }
+      catch (e) { toast("Não deu: " + e.message, true); }
+    }));
+  box.querySelectorAll("[data-pl-kill]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      if (!confirm("Apagar esta playlist pra todos os perfis?")) return;
+      try { await mutateShared((d) => {
+        d.playlists = d.playlists.filter((x) => x.id !== b.dataset.plKill);
+      }); toast("Playlist apagada."); }
+      catch (e) { toast("Não deu: " + e.message, true); }
+    }));
+  box.querySelectorAll("[data-pl-rename]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const pl = sharedDoc.playlists.find((x) => x.id === b.dataset.plRename);
+      const name = prompt("Novo nome da playlist:", pl ? pl.name : "");
+      if (!name || !name.trim()) return;
+      try { await mutateShared((d) => {
+        const x = d.playlists.find((y) => y.id === b.dataset.plRename);
+        if (x) x.name = name.trim().slice(0, 40);
+      }); toast("Playlist renomeada."); }
+      catch (e) { toast("Não deu: " + e.message, true); }
+    }));
+  box.querySelectorAll("[data-pl-party]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      const [id, i] = b.dataset.plParty.split(":");
+      const pl = sharedDoc.playlists.find((x) => x.id === id);
+      const sg = pl && pl.songs[+i]; if (!sg) return;
+      b.disabled = true;
+      try {
+        const r = await fetch(BRIDGE + "/party/push", { method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code: room, song: sg,
+            by: (window.__partyBy && window.__partyBy()) || undefined }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || "ponte " + r.status);
+        markMine(d.seq); addHistory(sg);
+        toast("Na fila da festa: " + sg.title);
+      } catch (e) { toast("Não entrou na fila.", true); }
+      finally { b.disabled = false; }
+    }));
+  box.querySelectorAll("[data-pl-search]").forEach((b) =>
+    b.addEventListener("click", () => searchForPlaylist(b.dataset.plSearch)));
+}
+let plSearchSongs = [];
+async function searchForPlaylist(plId) {
+  const input = document.getElementById("plq-" + plId);
+  const box = document.getElementById("plres-" + plId);
+  const q = input && input.value.trim(); if (!q || !box) return;
+  box.innerHTML = '<div class="skel"></div>';
+  try {
+    const r = await fetch(BRIDGE + "/search?q=" + encodeURIComponent(q));
+    const d = await r.json();
+    plSearchSongs = (d.songs || []).slice(0, 6);
+    box.innerHTML = plSearchSongs.length ? plSearchSongs.map((sg, i) =>
+      `<div class="song"><img src="${esc(sg.thumb)}" alt="" loading="lazy"
+          onerror="this.style.visibility='hidden'">
+        <div class="info"><div class="t">${esc(sg.title)}</div>
+        <div class="a">${esc(sg.artist)}</div></div>
+        <button type="button" class="pedir" data-pl-add="${plId}:${i}">Adicionar</button></div>`).join("")
+      : '<p class="sub" style="margin-top:10px">Não achei nada.</p>';
+    box.querySelectorAll("[data-pl-add]").forEach((el) =>
+      el.addEventListener("click", async () => {
+        const [id, i] = el.dataset.plAdd.split(":");
+        const sg = cleanSong(plSearchSongs[+i]);
+        el.disabled = true; el.textContent = "Adicionando…";
+        try {
+          let dup = false;
+          await mutateShared((doc) => {
+            const pl = doc.playlists.find((x) => x.id === id);
+            if (!pl) return;
+            if (pl.songs.some((x) => x.id === sg.id)) { dup = true; return; }
+            pl.songs.push(sg);
+          });
+          toast(dup ? "Já tava na playlist." :
+            "Adicionada pra todos os perfis ▦");
+        } catch (e) { el.disabled = false; el.textContent = "Adicionar";
+          toast("Não deu: " + e.message, true); }
+      }));
+  } catch (e) {
+    box.innerHTML = '<p class="sub" style="margin-top:10px">A busca não respondeu.</p>';
+  }
+}
+$("#btnNewPlaylist").addEventListener("click", async () => {
+  const name = $("#plName").value.trim();
+  const msg = $("#plMsg"); msg.className = "msg";
+  if (!name) { msg.className = "msg err";
+    msg.textContent = "Dá um nome pra playlist."; return; }
+  $("#btnNewPlaylist").disabled = true;
+  try {
+    const pr = myProfile();
+    await mutateShared((d) => {
+      d.playlists.unshift({ id: "pl" + Date.now().toString(36),
+        name: name.slice(0, 40), songs: [],
+        byProfileId: pr ? pr.id : "", byName: pr ? pr.name : "",
+        createdAt: Date.now() });
+    });
+    $("#plName").value = "";
+    msg.className = "msg ok";
+    msg.textContent = "Playlist criada e sincronizada pra todos os perfis 💚";
+  } catch (e) {
+    msg.className = "msg err"; msg.textContent = "Não deu: " + e.message;
+  } finally { $("#btnNewPlaylist").disabled = false; }
+});
+async function loadBiblioteca() {
+  const box = $("#profileLibraries");
+  try {
+    await Promise.all([loadProfilesDoc(), loadSharedDoc()]);
+    renderShared();
+    const list = profilesDoc.profiles || [];
+    if (!list.length) {
+      box.innerHTML = '<p class="sub">Nenhum perfil ainda.</p>'; return;
+    }
+    const datas = await Promise.all(list.map((pr) =>
+      dimDocGet("profile:" + pr.id).catch(() => null)));
+    box.innerHTML = list.map((pr, i) => {
+      const favs = parseDocList(datas[i], "levyraFavorites");
+      const hist = parseDocList(datas[i], "levyraHistory");
+      const row = (sg) => `<div class="hist-item">
+        <img src="${esc(sg.thumb)}" alt="" loading="lazy"
+          onerror="this.style.visibility='hidden'">
+        <div class="info"><div class="t">${esc(sg.title)}</div>
+        <div class="a">${esc(sg.artist)}</div></div></div>`;
+      return `<p class="sub" style="margin-top:16px">
+        <span class="avatarmini" style="background:${esc(pr.color || "#7c3aed")};
+          display:inline-grid;vertical-align:middle">${esc(String(pr.name || "?").slice(0, 1).toUpperCase())}</span>
+        <b>${esc(pr.name || "Perfil")}</b> · ${favs.length} favoritos ·
+        ${hist.length} no histórico</p>` +
+        favs.slice(0, 5).map(row).join("") +
+        (favs.length
+          ? `<div class="rowwrap"><button type="button" class="minibtn"
+              data-copy-favs="${esc(pr.id)}">Copiar favoritos pra playlist compartilhada</button></div>`
+          : '<p class="sub" style="margin-top:8px">Sem favoritos neste perfil ainda.</p>');
+    }).join("");
+    box.querySelectorAll("[data-copy-favs]").forEach((b) =>
+      b.addEventListener("click", async () => {
+        const pr = list.find((x) => x.id === b.dataset.copyFavs);
+        const idx = list.indexOf(pr);
+        const favs = parseDocList(datas[idx], "levyraFavorites")
+          .map(cleanSong).filter((x) => x.id);
+        if (!favs.length) return;
+        b.disabled = true;
+        try {
+          await mutateShared((d) => {
+            let pl = d.playlists.find((x) => x.name === "Favoritos de " +
+              (pr ? pr.name : "perfil"));
+            if (!pl) { pl = { id: "pl" + Date.now().toString(36),
+              name: "Favoritos de " + (pr ? pr.name : "perfil"),
+              songs: [], byProfileId: pr ? pr.id : "",
+              byName: pr ? pr.name : "", createdAt: Date.now() };
+              d.playlists.unshift(pl); }
+            for (const sg of favs)
+              if (!pl.songs.some((x) => x.id === sg.id)) pl.songs.push(sg);
+          });
+          toast("Favoritos copiados pra biblioteca compartilhada ▦");
+          loadBiblioteca();
+        } catch (e) { b.disabled = false;
+          toast("Não deu: " + e.message, true); }
+      }));
+  } catch (e) {
+    box.innerHTML = '<p class="sub">Não consegui carregar a biblioteca agora.</p>';
+  }
+}
+
+
 /* ---------- escanear QR (câmera) ---------- */
 (function qrScanner() {
   let stream = null, raf = null, detector = null, scanning = false;
@@ -1709,7 +2547,7 @@ if (params.get("app") && APPS.some((a) => a.id === params.get("app")))
   chosenApp = params.get("app");
 if (params.get("room")) $("#roomCode").value = params.get("room").toUpperCase();
 render();
-if (session && ["party","remote","tv","profiles","violet","avisos","history"]
+if (session && ["party","remote","tv","profiles","violet","avisos","history","letra","biblioteca"]
     .includes(params.get("page"))) go(params.get("page"));
 pollNowPlaying();
 refreshIfNeeded();
