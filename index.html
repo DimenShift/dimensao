@@ -510,33 +510,22 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
         <input class="code" id="tvCode" inputmode="text" autocomplete="off"
           placeholder="ABCD-EFGH" maxlength="9" aria-label="Código da TV">
         <div class="cats" id="cats"></div>
-        <button class="btn ghost" type="button" data-go="qr">📷 Escanear QR na aba QR</button>
+        <button class="scanbtn" id="btnScanTv" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM5 5v4h4V5zM13 3h8v8h-8zM15 5v4h4V5zM3 13h8v8H3zM5 15v4h4v-4zM13 13h3v3h-3zM18 13h3v3h-3zM13 18h3v3h-3zM18 18h3v3h-3z"/></svg>Escanear QR de login da TV</button>
+        <p class="msg" id="scanErrTv"></p>
         <button class="btn" id="btnApprove" type="button">Autorizar esta TV</button>
         <p class="msg" id="tvMsg"></p>
       </div>
-      <div class="card"><h2>Aparelhos conectados</h2>
-        <div id="devices"><p class="sub">Carregando…</p></div></div>
-    </div>
-
-    <div class="page hidden" id="page-qr">
-      <h1>Escanear <span class="grad">QR</span></h1>
-      <p class="sub">Aponta pro QR da TV: se for da <b>festa</b>, entra na
-        sala; se for de <b>login na TV</b>, preenche o código pra autorizar.</p>
-      <div class="card">
-        <button class="scanbtn" id="btnScan" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM5 5v4h4V5zM13 3h8v8h-8zM15 5v4h4V5zM3 13h8v8H3zM5 15v4h4v-4zM13 13h3v3h-3zM18 13h3v3h-3zM13 18h3v3h-3zM18 18h3v3h-3z"/></svg>
-          Escanear QR da TV</button>
-        <p class="msg" id="scanErr"></p>
-      </div>
-      <div class="scanbox hidden" id="scanBox">
+      <div class="scanbox hidden" id="scanBoxTv">
         <div class="scanview">
-          <video id="scanVideo" playsinline muted autoplay></video>
+          <video id="scanVideoTv" playsinline muted autoplay></video>
           <div class="scanframe"></div><div class="scanline"></div>
         </div>
-        <p class="msg" id="scanMsg" style="text-align:center">Aponta pro QR da TV…</p>
-        <button class="btn ghost" id="btnScanCancel" type="button">Cancelar</button>
-        <canvas id="scanCanvas" class="hidden"></canvas>
+        <p class="msg" id="scanMsgTv" style="text-align:center">Aponta pro QR de login da TV…</p>
+        <button class="btn ghost" id="btnScanCancelTv" type="button">Cancelar</button>
+        <canvas id="scanCanvasTv" class="hidden"></canvas>
       </div>
+      <div class="card"><h2>Aparelhos conectados</h2>
+        <div id="devices"><p class="sub">Carregando…</p></div></div>
     </div>
 
     <div class="page hidden" id="page-party">
@@ -545,15 +534,26 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
         <span class="live hidden" id="liveBadge"><i></i><span id="liveText">tocando na TV</span></span></div>
       <div class="party-hero">
         <h2>Pede aí,<br>que <span class="hl">toca</span> na TV.</h2>
-        <p>Busca a música, aperta <b>Pedir</b> e ela entra na fila da sala — sem levantar do sofá. Pra entrar pelo QR, usa a aba <b>QR</b>.</p>
+        <p>Busca a música, aperta <b>Pedir</b> e ela entra na fila da sala — sem levantar do sofá. Pra entrar pelo QR, escaneia aqui embaixo.</p>
       </div>
       <div class="ticket" id="roomCard">
         <h2>🎟 Teu ingresso pra festa</h2>
-        <p class="sub">Digita o código da sala — ou escaneia o QR da TV na aba <b>QR</b>.</p>
+        <p class="sub">Digita o código da sala — ou escaneia o QR da festa na TV.</p>
         <input class="code" id="roomCode" autocomplete="off" placeholder="ABC123"
           maxlength="6" aria-label="Código da sala" style="margin-top:12px">
         <button class="btn" id="btnRoom" type="button">Entrar na festa</button>
+        <button class="scanbtn" id="btnScanParty" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM5 5v4h4V5zM13 3h8v8h-8zM15 5v4h4V5zM3 13h8v8H3zM5 15v4h4v-4zM13 13h3v3h-3zM18 13h3v3h-3zM13 18h3v3h-3zM18 18h3v3h-3z"/></svg>Escanear QR da festa</button>
+        <p class="msg" id="scanErrParty"></p>
         <p class="msg" id="roomMsg"></p>
+      </div>
+      <div class="scanbox hidden" id="scanBoxParty">
+        <div class="scanview">
+          <video id="scanVideoParty" playsinline muted autoplay></video>
+          <div class="scanframe"></div><div class="scanline"></div>
+        </div>
+        <p class="msg" id="scanMsgParty" style="text-align:center">Aponta pro QR da festa na TV…</p>
+        <button class="btn ghost" id="btnScanCancelParty" type="button">Cancelar</button>
+        <canvas id="scanCanvasParty" class="hidden"></canvas>
       </div>
       <div class="marquee" aria-hidden="true"><span>PEDE AÍ ✦ TOCA NA TV ✦ ENTRA NA FILA ✦ SEM LEVANTAR DO SOFÁ ✦ PEDE AÍ ✦ TOCA NA TV ✦ ENTRA NA FILA ✦ SEM LEVANTAR DO SOFÁ ✦&nbsp;</span></div>
       <div id="partyBox" class="hidden">
@@ -778,7 +778,6 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
   <button data-page="home" class="on" type="button"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Início</button>
   <button data-page="tv" type="button"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v11a1 1 0 01-1 1h-7v2h3v2H7v-2h3v-2H3a1 1 0 01-1-1V6a1 1 0 011-1z"/></svg>TV</button>
   <button data-page="party" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 109 17c0-2.2 1.8-4 4-4V7h6V3z"/></svg>Festa</button>
-  <button data-page="qr" type="button"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM5 5v4h4V5zM13 3h8v8h-8zM15 5v4h4V5zM3 13h8v8H3zM5 15v4h4v-4zM13 13h3v3h-3zM18 13h3v3h-3zM13 18h3v3h-3zM18 18h3v3h-3z"/></svg>QR</button>
   <button data-page="profiles" type="button"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 10-5-5 5 5 0 005 5zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>Perfis</button>
   <button data-page="account" type="button"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 5h-2v6h2zm0 8h-2v2h2z"/></svg>Conta</button>
 </nav>
@@ -898,7 +897,7 @@ function go(page) {
   if (page === "tv") loadDevices();
   if (page === "party") { renderHistory(); if (room && partyIn) startQueuePoll(); }
   else stopQueuePoll();
-  if (page !== "qr" && window.__stopScan) window.__stopScan();
+  if (window.__stopScan) window.__stopScan();
 }
 document.querySelectorAll("#nav button").forEach((b) =>
   b.addEventListener("click", () => go(b.dataset.page)));
@@ -2399,16 +2398,15 @@ async function loadBiblioteca() {
 }
 
 
-/* ---------- escanear QR (câmera) ---------- */
+/* ---------- escanear QR (câmera) — separado: Festa só festa, TV só login ---------- */
 (function qrScanner() {
-  let stream = null, raf = null, detector = null, scanning = false;
-  const box = $("#scanBox"), video = $("#scanVideo"), msg = $("#scanMsg");
+  let stream = null, raf = null, detector = null, scanning = false, mode = null, els = null;
   function stopScan() {
-    scanning = false;
+    scanning = false; mode = null;
     if (raf) cancelAnimationFrame(raf); raf = null;
     if (stream) stream.getTracks().forEach((t) => t.stop());
-    stream = null; video.srcObject = null;
-    box.classList.add("hidden");
+    stream = null;
+    if (els) { els.video.srcObject = null; els.box.classList.add("hidden"); }
   }
   window.__stopScan = stopScan;
   function handleText(text) {
@@ -2420,21 +2418,24 @@ async function loadBiblioteca() {
       app = u.searchParams.get("app") || "";
     } catch (e) { code = raw.toUpperCase(); }
     code = code.replace(/\s+/g, "");
-    /* QR de código de TV: 8 letras (ABCD-EFGH) ou com app= */
     const tv = code.replace("-", "");
-    if (app || /^[A-Z2-9]{8}$/.test(tv)) {
-      if (!/^[A-Z2-9]{8}$/.test(tv)) return false;
+    const isTv = !!(app || /^[A-Z2-9]{8}$/.test(tv));
+    const isParty = /^[A-HJ-KM-NP-Z2-9]{6}$/.test(code);
+    if (mode === "tv") {
+      if (isParty && !isTv) { els.msg.className = "msg err";
+        els.msg.textContent = "Esse é o QR da festa 🎉 Pra entrar na festa, escaneia na aba Festa."; return false; }
+      if (!isTv || !/^[A-Z2-9]{8}$/.test(tv)) return false;
       stopScan();
       $("#tvCode").value = tv.slice(0, 4) + "-" + tv.slice(4);
       if (app && APPS.some((a) => a.id === app)) { chosenApp = app; renderCats(); }
-      go("tv");
       toast("Código da TV lido 📺 Confere a categoria e autoriza.");
       return true;
     }
-    /* QR da festa: código de sala de 6 */
-    if (/^[A-HJ-KM-NP-Z2-9]{6}$/.test(code)) {
+    if (mode === "party") {
+      if (isTv) { els.msg.className = "msg err";
+        els.msg.textContent = "Esse é o QR de login da TV 📺 Pra autorizar, escaneia na aba TV."; return false; }
+      if (!isParty) return false;
       stopScan();
-      go("party");
       toast("QR lido 🎉 Entrando na sala " + code + "…");
       joinRoom(code);
       return true;
@@ -2445,14 +2446,14 @@ async function loadBiblioteca() {
     if (!scanning) return;
     try {
       if (detector) {
-        const found = await detector.detect(video);
+        const found = await detector.detect(els.video);
         if (found && found.length && handleText(found[0].rawValue)) return;
-      } else if (window.jsQR && video.videoWidth) {
-        const c = $("#scanCanvas"), scale = Math.min(1, 640 / video.videoWidth);
-        c.width = Math.round(video.videoWidth * scale);
-        c.height = Math.round(video.videoHeight * scale);
+      } else if (window.jsQR && els.video.videoWidth) {
+        const c = els.canvas, scale = Math.min(1, 640 / els.video.videoWidth);
+        c.width = Math.round(els.video.videoWidth * scale);
+        c.height = Math.round(els.video.videoHeight * scale);
         const ctx = c.getContext("2d", { willReadFrequently: true });
-        ctx.drawImage(video, 0, 0, c.width, c.height);
+        ctx.drawImage(els.video, 0, 0, c.width, c.height);
         const img = ctx.getImageData(0, 0, c.width, c.height);
         const r = window.jsQR(img.data, img.width, img.height,
           { inversionAttempts: "attemptBoth" });
@@ -2461,31 +2462,33 @@ async function loadBiblioteca() {
     } catch (e) { /* quadro ruim: tenta o próximo */ }
     raf = requestAnimationFrame(() => setTimeout(loop, 120));
   }
-  async function startScan() {
-    const roomMsg = $("#scanErr");
+  async function startScan(m, prefix, label) {
+    stopScan(); mode = m;
+    els = { box: $("#scanBox" + prefix), video: $("#scanVideo" + prefix),
+      msg: $("#scanMsg" + prefix), canvas: $("#scanCanvas" + prefix) };
+    const err = $("#scanErr" + prefix);
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      roomMsg.className = "msg err";
-      roomMsg.textContent = "Este navegador não abre a câmera aqui. Digita o código que funciona igual.";
-      toast("Sem câmera neste navegador — digita o código.", true);
-      return;
+      err.className = "msg err";
+      err.textContent = "Este navegador não abre a câmera aqui. Digita o código que funciona igual.";
+      toast("Sem câmera neste navegador — digita o código.", true); return;
     }
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         video: { facingMode: { ideal: "environment" } }, audio: false });
     } catch (e) {
       const denied = e && (e.name === "NotAllowedError" || e.name === "SecurityError");
-      roomMsg.className = "msg err";
-      roomMsg.textContent = denied
+      err.className = "msg err";
+      err.textContent = denied
         ? "Permissão da câmera negada. Libera a câmera pro Dimensão nas configurações do navegador, ou digita o código."
         : "Não achei câmera neste aparelho. Digita o código que funciona igual.";
       toast(denied ? "Câmera negada — digita o código." : "Sem câmera — digita o código.", true);
       return;
     }
-    box.classList.remove("hidden");
-    box.scrollIntoView({ behavior: "smooth", block: "center" });
-    msg.className = "msg"; msg.textContent = "Aponta pro QR da TV…";
-    video.srcObject = stream;
-    try { await video.play(); } catch (e) {}
+    els.box.classList.remove("hidden");
+    els.box.scrollIntoView({ behavior: "smooth", block: "center" });
+    els.msg.className = "msg"; els.msg.textContent = label;
+    els.video.srcObject = stream;
+    try { await els.video.play(); } catch (e) {}
     detector = null;
     if ("BarcodeDetector" in window) {
       try {
@@ -2496,8 +2499,12 @@ async function loadBiblioteca() {
     }
     scanning = true; loop();
   }
-  $("#btnScan").addEventListener("click", startScan);
-  $("#btnScanCancel").addEventListener("click", stopScan);
+  $("#btnScanParty").addEventListener("click", () =>
+    startScan("party", "Party", "Aponta pro QR da festa na TV…"));
+  $("#btnScanTv").addEventListener("click", () =>
+    startScan("tv", "Tv", "Aponta pro QR de login da TV…"));
+  $("#btnScanCancelParty").addEventListener("click", stopScan);
+  $("#btnScanCancelTv").addEventListener("click", stopScan);
 })();
 
 /* ---------- aviso de instalação: só no navegador ---------- */
@@ -2585,7 +2592,7 @@ if (params.get("app") && APPS.some((a) => a.id === params.get("app")))
   chosenApp = params.get("app");
 if (params.get("room")) $("#roomCode").value = params.get("room").toUpperCase();
 render();
-if (session && ["party","qr","remote","tv","profiles","violet","avisos","history","letra","biblioteca"]
+if (session && ["party","remote","tv","profiles","violet","avisos","history","letra","biblioteca"]
     .includes(params.get("page"))) go(params.get("page"));
 pollNowPlaying();
 refreshIfNeeded();
