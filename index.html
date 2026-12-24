@@ -596,19 +596,9 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
     <div class="page hidden" id="page-profiles">
       <h1>Teus <span class="grad">perfis</span></h1>
       <p class="sub">Os mesmos perfis do Levyra na TV — e dos próximos apps.
-        Toca num perfil pra editar e conecta o YouTube dele aqui embaixo.</p>
+        Toca num perfil pra editar. O login com Google (YouTube) fica na aba Conta.</p>
       <div class="card"><div id="profilesBox"><p class="sub">Carregando…</p></div>
         <button class="btn" id="btnNewProfile" type="button">+ Novo perfil</button></div>
-      <div class="card" id="ytCard">
-        <h2>YouTube por perfil</h2>
-        <p class="sub">O Google aqui é <b>só pra sincronizar o YouTube</b> —
-          ele <b>não</b> faz login na Dimension. Login Dimension é e-mail/senha
-          (e código na TV). Seleciona um perfil, conecta o YouTube nele e ele
-          sincroniza pro Levyra em todas as TVs.</p>
-        <div id="ytBox"><p class="sub">Carregando…</p></div>
-        <div id="ytFlow" class="hidden"></div>
-        <p class="msg" id="ytMsg"></p>
-      </div>
       <div class="card hidden" id="profileEditor">
         <h2 id="editorTitle">Editar perfil</h2>
         <label for="pfName">Nome</label>
@@ -751,6 +741,17 @@ nav svg{display:block;width:22px;height:22px;margin:0 auto 3px;fill:#fff}
         <button class="btn ghost" id="btnLogout" type="button">Sair</button>
         <p class="msg" id="accMsg"></p>
       </div>
+      <div class="card" id="ytCard">
+        <h2>Login com Google — YouTube por perfil</h2>
+        <p class="sub">O Google aqui é <b>só pra sincronizar o YouTube</b> —
+          ele <b>não</b> faz login na Dimension. Login Dimension é e-mail/senha
+          (e código na TV). Escolhe o perfil e toca em Conectar: abre a tela do Google aqui
+          mesmo, sem código pra digitar. Conectou, sincroniza pro Levyra em
+          todas as TVs — playlists, biblioteca e curtidas.</p>
+        <div id="ytBox"><p class="sub">Carregando…</p></div>
+        <div id="ytFlow" class="hidden"></div>
+        <p class="msg" id="ytMsg"></p>
+      </div>
       <div class="card"><h2>Instalar no celular</h2>
         <p class="sub">No menu do navegador, toca em <b>Adicionar à tela inicial</b> —
           o Dimensão vira um app de verdade, com ícone e tela cheia.</p></div>
@@ -870,6 +871,7 @@ function go(page) {
     b.classList.toggle("on", b.dataset.page === page));
   window.scrollTo(0, 0);
   if (page === "profiles") loadProfiles();
+  if (page === "account") loadYtBox();
   if (page === "violet") loadViolet();
   if (page === "avisos") renderAvisos();
   if (page === "history") { loadUnifiedHistory(); loadResumo(); }
@@ -960,7 +962,6 @@ async function loadDevices() {
 
 /* ---------- perfis sincronizados ---------- */
 async function loadProfiles() {
-  loadYtBox();
   const box = $("#profilesBox");
   try {
     await loadProfilesDoc();
@@ -1409,11 +1410,21 @@ $("#btnDeleteProfile").addEventListener("click", async () => {
 });
 
 /* YouTube por perfil: Google SO sincroniza o YouTube (nunca loga na
-   Dimension). Mesmo fluxo de codigo da TV (ponte /auth/start|poll) e
-   mesmo documento secret:<perfil> que o Levyra le em todas as TVs:
+   Dimension). OAuth web sem codigo (aba Conta) e mesmo documento
+   secret:<perfil> que o Levyra le em todas as TVs:
    { levyraAuth: JSON {access,refresh,exp}, levyraAccount: JSON
      {name,photo} } — strings, igual ao localStorage da TV. */
-let ytPollTimer = null, ytPollDeadline = 0, ytConnectingId = null;
+/* Login com Google SEM codigo (pedido do Mody): OAuth web do Google
+   em popup/redirect, escopo youtube (playlists/biblioteca/curtidas do
+   YouTube Music). A ponte troca o code por access+refresh (segredo so
+   nela) e devolve por postMessage; aqui grava secret:<perfil>.
+   PRECISA de uma credencial OAuth "Aplicativo da Web" propria no
+   Google Cloud: o client de TV (device code) nao aceita redirect web,
+   e GIS/implicit so da access de 1h sem refresh (a TV morreria em 1h).
+   Preencher GOOGLE_WEB_CLIENT_ID e os secrets na ponte pra ativar. */
+const GOOGLE_WEB_CLIENT_ID = ""; // ex.: "1234567890-abc.apps.googleusercontent.com"
+let ytConnectingId = null;
+
 function ytSecretInfo(data) {
   if (!data || !data.levyraAuth) return null;
   try {
@@ -1467,8 +1478,7 @@ function ytMsg(text, ok) {
   m.className = "msg " + (ok ? "ok" : "err"); m.textContent = text || "";
 }
 function stopYtPoll() {
-  if (ytPollTimer) clearTimeout(ytPollTimer);
-  ytPollTimer = null; ytConnectingId = null;
+  ytConnectingId = null;
   const f = $("#ytFlow"); if (f) { f.classList.add("hidden"); f.innerHTML = ""; }
 }
 async function bridgePost(path, body) {
@@ -1480,55 +1490,69 @@ async function bridgePost(path, body) {
   if (!r.ok) throw new Error("a ponte respondeu " + r.status);
   return d;
 }
-async function startYtConnect(profileId) {
+function startYtConnect(profileId) {
   const pr = profilesDoc.profiles.find((x) => x.id === profileId);
-  stopYtPoll(); ytConnectingId = profileId; ytMsg("");
+  ytMsg("");
+  if (!GOOGLE_WEB_CLIENT_ID) {
+    return ytMsg("O login com Google aqui ainda precisa ser ativado " +
+      "(credencial do Google). Por enquanto conecta o YouTube na TV, " +
+      "que sincroniza pra cá — sem código aqui no Dimensão.");
+  }
+  const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  sessionStorage.setItem("dimensaoYtState",
+    JSON.stringify({ state, profileId }));
+  ytConnectingId = profileId;
+  const url = "https://accounts.google.com/o/oauth2/v2/auth?" +
+    new URLSearchParams({
+      client_id: GOOGLE_WEB_CLIENT_ID,
+      redirect_uri: BRIDGE + "/auth/web-callback",
+      response_type: "code",
+      scope: "https://www.googleapis.com/auth/youtube",
+      access_type: "offline", prompt: "consent", state,
+    }).toString();
   const flow = $("#ytFlow");
   flow.classList.remove("hidden");
-  flow.innerHTML = '<p class="sub">Gerando teu código…</p>';
-  let d;
-  try { d = await bridgePost("/auth/start", {}); }
-  catch (e) { stopYtPoll(); return ytMsg("Não consegui gerar o código (" +
-    e.message + "). Tenta de novo."); }
-  const url = d.verification_url_complete || d.verification_url ||
-    "https://www.google.com/device";
-  flow.innerHTML = `
-    <p class="sub">Conectando o YouTube no perfil
-      <b>${esc(pr ? pr.name : "Perfil")}</b> — isso só sincroniza o
-      YouTube, não muda teu login Dimension.</p>
-    <p class="sub">1. Abre <a href="${esc(url)}" target="_blank" rel="noopener"><b>${
-      esc(url.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</b></a>
-      (ou toca no link)<br>2. Digita este código e confirma com a conta
-      Google do YouTube:</p>
-    <div style="font-size:42px;font-weight:800;letter-spacing:6px;
-      text-align:center;margin:12px 0">${esc(d.user_code)}</div>
-    <p class="sub" id="ytWait">Esperando tu confirmar…</p>
-    <button class="btn ghost" type="button" id="btnYtCancel">Cancelar</button>`;
+  flow.innerHTML = '<p class="sub">Abrindo o login do Google pro perfil ' +
+    '<b>' + esc(pr ? pr.name : "Perfil") + '</b>… confirma na tela do ' +
+    'Google e volta pra cá sozinho.</p>' +
+    '<button class="btn ghost" type="button" id="btnYtCancel">Cancelar</button>';
   $("#btnYtCancel").addEventListener("click", () => {
-    stopYtPoll(); ytMsg("Conexão cancelada.", true); });
-  flow.scrollIntoView({ behavior: "smooth" });
-  ytPollDeadline = Date.now() + (d.expires_in || 1800) * 1000;
-  pollYtConnect(profileId, d.device_code, Math.max(3, d.interval || 5));
+    stopYtPoll(); sessionStorage.removeItem("dimensaoYtState");
+    ytMsg("Conexão cancelada.", true); });
+  const pop = window.open(url, "dimensaoGoogle",
+    "width=520,height=640");
+  if (!pop) location.href = url; // popup barrado: vai e volta (fragmento)
 }
-function pollYtConnect(profileId, deviceCode, intervalSec) {
-  ytPollTimer = setTimeout(async () => {
-    ytPollTimer = null;
-    if (ytConnectingId !== profileId) return;
-    if (Date.now() > ytPollDeadline) {
-      stopYtPoll();
-      return ytMsg("O código expirou. Toca em Conectar YouTube de novo.");
-    }
-    let d;
-    try { d = await bridgePost("/auth/poll", { device_code: deviceCode }); }
-    catch (e) { stopYtPoll(); return ytMsg(e.message ||
-      "A conexão não fechou. Tenta de novo."); }
-    if (d.pending)
-      return pollYtConnect(profileId, deviceCode,
-        intervalSec + (d.slow_down ? 5 : 0));
-    if (d.access_token) return finishYtConnect(profileId, d);
-    stopYtPoll(); ytMsg("A conexão não fechou. Tenta de novo.");
-  }, intervalSec * 1000);
-}
+window.addEventListener("message", (e) => {
+  if (e.origin !== BRIDGE || !e.data ||
+      e.data.type !== "dimensao-yt-auth") return;
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem("dimensaoYtState")); }
+  catch (err) {}
+  if (!saved || e.data.state !== saved.state) return;
+  sessionStorage.removeItem("dimensaoYtState");
+  if (e.data.error) { stopYtPoll(); return ytMsg(e.data.error); }
+  finishYtConnect(saved.profileId, e.data);
+});
+/* volta do redirect (sem popup): tokens no fragmento, limpa na hora */
+(function ytRedirectBack() {
+  if (!location.hash.includes("yt=")) return;
+  const q = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, "", location.pathname + location.search);
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem("dimensaoYtState")); }
+  catch (e) {}
+  if (!saved || q.get("state") !== saved.state) return;
+  sessionStorage.removeItem("dimensaoYtState");
+  const go2 = () => finishYtConnect(saved.profileId, {
+    access_token: q.get("access_token"),
+    refresh_token: q.get("refresh_token"),
+    expires_in: +q.get("expires_in") || 3600 });
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", () =>
+      setTimeout(go2, 800));
+  else setTimeout(go2, 800);
+})();
 async function finishYtConnect(profileId, d) {
   const auth = { access: d.access_token, refresh: d.refresh_token || null,
     exp: Date.now() + (d.expires_in || 3600) * 1000 };
