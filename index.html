@@ -878,8 +878,55 @@ $("#btnAuth").addEventListener("click", async () => {
 });
 $("#btnLogout").addEventListener("click", () => saveSession(null));
 
-/* ---------- navegação ---------- */
-function go(page) {
+/* ---------- navegação: páginas com URL própria ----------
+   Cada página tem endereço: #/inicio, #/tv, #/festa, #/perfis,
+   #/conta, #/controle, #/violet, #/avisos, #/historico, #/letra,
+   #/biblioteca. Link direto abre na página, voltar/avançar do
+   navegador funciona, e os links antigos ?page=festa (atalhos do
+   web app, QR) continuam valendo. */
+const ROUTES = {
+  home: "inicio", tv: "tv", party: "festa", profiles: "perfis",
+  account: "conta", remote: "controle", violet: "violet",
+  avisos: "avisos", history: "historico", letra: "letra",
+  biblioteca: "biblioteca",
+};
+const PAGE_TITLES = {
+  home: "Início", tv: "TV", party: "Festa", profiles: "Perfis",
+  account: "Conta", remote: "Controle", violet: "Violet.Play",
+  avisos: "Avisos", history: "Histórico", letra: "Letra",
+  biblioteca: "Biblioteca",
+};
+const ROUTE_ALIASES = {};
+Object.keys(ROUTES).forEach((p) => {
+  ROUTE_ALIASES[p] = p; ROUTE_ALIASES[ROUTES[p]] = p;
+});
+ROUTE_ALIASES.início = "home"; ROUTE_ALIASES.histórico = "history";
+let currentPage = null;
+function pageFromUrl() {
+  const h = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""))
+    .split(/[/?&]/)[0].toLowerCase();
+  if (ROUTE_ALIASES[h]) return ROUTE_ALIASES[h];
+  const q = (new URLSearchParams(location.search).get("page") || "")
+    .toLowerCase();
+  return ROUTE_ALIASES[q] || null;
+}
+function urlForPage(page) {
+  const q = new URLSearchParams(location.search);
+  q.delete("page");
+  const qs = q.toString();
+  return location.pathname + (qs ? "?" + qs : "") + "#/" + ROUTES[page];
+}
+function go(page, opts) {
+  if (!ROUTES[page]) page = "home";
+  const replace = !!(opts && opts.replace);
+  if (page !== currentPage || replace) {
+    try {
+      history[replace ? "replaceState" : "pushState"](
+        { page }, "", urlForPage(page));
+    } catch (e) {}
+  }
+  currentPage = page;
+  document.title = PAGE_TITLES[page] + " · Dimensão";
   document.querySelectorAll(".page").forEach((p) =>
     p.classList.toggle("hidden", p.id !== "page-" + page));
   document.querySelectorAll("#nav button").forEach((b) =>
@@ -903,6 +950,14 @@ document.querySelectorAll("#nav button").forEach((b) =>
   b.addEventListener("click", () => go(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach((b) =>
   b.addEventListener("click", () => go(b.dataset.go)));
+/* voltar/avançar do navegador e link colado com #/pagina */
+function onRouteChange() {
+  if (!session) return;
+  const page = pageFromUrl() || "home";
+  if (page !== currentPage) go(page, { replace: true });
+}
+window.addEventListener("popstate", onRouteChange);
+window.addEventListener("hashchange", onRouteChange);
 
 /* ---------- autorizar TV ---------- */
 let chosenApp = "levyra";
@@ -2615,7 +2670,13 @@ function render() {
     $("#who").textContent = email;
     $("#accEmail").textContent = email;
     $("#avatar").textContent = (email.slice(0, 1) || "?").toUpperCase();
-    renderCats(); go("home");
+    renderCats();
+    /* abre na página do link direto (#/festa, ?page=party…);
+       QR de login cai na TV, QR de festa cai na Festa;
+       sem link, fica onde estava ou vai pro início */
+    const q = new URLSearchParams(location.search);
+    go(pageFromUrl() || (q.get("code") ? "tv" : q.get("room") ? "party" : null) ||
+       currentPage || "home", { replace: true });
   }
 }
 const params = new URLSearchParams(location.search);
@@ -2624,8 +2685,6 @@ if (params.get("app") && APPS.some((a) => a.id === params.get("app")))
   chosenApp = params.get("app");
 if (params.get("room")) $("#roomCode").value = params.get("room").toUpperCase();
 render();
-if (session && ["party","remote","tv","profiles","violet","avisos","history","letra","biblioteca"]
-    .includes(params.get("page"))) go(params.get("page"));
 pollNowPlaying();
 refreshIfNeeded();
 if ("serviceWorker" in navigator)
